@@ -1,0 +1,18 @@
+{
+  "$schema": "../../_reference/game-mode.schema.json",
+  "formatVersion": 1,
+  "type": "game-mode",
+  "displayName": "Low Gravity Deathmatch",
+  "description": "Deathmatch with floaty moon gravity for everyone.",
+  "extends": "deathmatch",
+  "rules": {
+    "player-effects": {
+      "everyone": [
+        {
+          "type": "gravity",
+          "multiplier": 0.4
+        }
+      ]
+    }
+  }
+}

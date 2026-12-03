@@ -1,0 +1,16 @@
+{
+  "$schema": "../../_reference/game-mode.schema.json",
+  "formatVersion": 1,
+  "type": "game-mode",
+  "displayName": "Knockout Hill",
+  "description": "King of the Hill with a wider hill and bonus points for knockouts.",
+  "extends": "king-of-the-hill",
+  "rules": {
+    "hill-control": {
+      "radius": 9
+    },
+    "knockout-award": {
+      "pointsPerKnockout": 3
+    }
+  }
+}

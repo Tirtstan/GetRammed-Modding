@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "type",
+    "displayName",
+    "model"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint: ../../_reference/<type>.schema.json. Ignored by the game.",
+      "maxLength": 4096
+    },
+    "formatVersion": {
+      "type": "integer",
+      "description": "Pack format version. Use 1.",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "Content kind: hat, voice, game-mode or item. Must match the kind folder.",
+      "maxLength": 4096,
+      "const": "hat"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown to players. Rich-text tags are removed; capped at 64 characters. Must remain nonempty.",
+      "maxLength": 4096
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional explanation shown to players. Defaults to empty. Rich-text tags are removed; capped at 512 characters.",
+      "maxLength": 4096
+    },
+    "credits": {
+      "type": "string",
+      "description": "Optional credit for the people and sources behind the pack, such as \"Model by Sam (CC-BY 4.0)\". Shown next to the pack in game. Defaults to empty. Rich-text tags are removed; capped at 256 characters.",
+      "maxLength": 4096
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Self-contained glTF 2.0 .glb file beside manifest.json, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 10,000 triangles, 64 primitives, eight materials, 30,000 elements per accessor, 250,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque or alpha-cutout materials only (transparent materials are rejected). Animations, cameras and lights in the file are ignored, and models with bones are rejected. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
+          "maxLength": 4096
+        },
+        "offset": {
+          "type": "array",
+          "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -2 and 2.",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -2.0,
+            "maximum": 2.0
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "description": "Rotation as x, y and z in degrees relative to the attachment. Each axis is between -360 and 360.",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -360.0,
+            "maximum": 360.0
+          }
+        },
+        "scale": {
+          "type": "number",
+          "description": "Positive size multiplier, at most 25. Worn bounds must also fit 25 metres per axis.",
+          "default": 1.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 25.0
+        }
+      },
+      "description": "The hat's model file and placement on the goat's head. Custom hats are visual only and replace the built-in hat; a hat that fails to load leaves the goat hatless."
+    },
+    "hidesHorns": {
+      "type": "boolean",
+      "description": "Hide the goat's horns while the hat is worn, for hats that replace or clash with them. Defaults to false."
+    }
+  },
+  "title": "GET RAMMED hat pack",
+  "description": "Version-one hat pack. Folder name supplies local identity; optional preview.png is the in-game and Workshop image. Unknown fields are rejected."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../_reference/voice.schema.json",
+  "formatVersion": 1,
+  "type": "voice",
+  "displayName": "Grunts Only",
+  "description": "Replaces impact and dash grunts while keeping the built-in wails, falls and deaths.",
+  "grunts": [
+    "grunt_01.wav",
+    "grunt_02.wav"
+  ]
+}

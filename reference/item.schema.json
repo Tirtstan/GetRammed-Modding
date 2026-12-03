@@ -1,0 +1,4708 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "type",
+    "displayName"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint: ../../_reference/<type>.schema.json. Ignored by the game.",
+      "maxLength": 4096
+    },
+    "formatVersion": {
+      "type": "integer",
+      "description": "Pack format version. Use 1.",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "Content kind: hat, voice, game-mode or item. Must match the kind folder.",
+      "maxLength": 4096,
+      "const": "item"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown to players. Rich-text tags are removed; capped at 64 characters. Must remain nonempty.",
+      "maxLength": 4096
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional explanation shown to players. Defaults to empty. Rich-text tags are removed; capped at 512 characters.",
+      "maxLength": 4096
+    },
+    "credits": {
+      "type": "string",
+      "description": "Optional credit for the people and sources behind the pack, such as \"Model by Sam (CC-BY 4.0)\". Shown next to the pack in game. Defaults to empty. Rich-text tags are removed; capped at 256 characters.",
+      "maxLength": 4096
+    },
+    "extends": {
+      "type": "string",
+      "description": "Built-in item name to copy settings from. Objects merge by field, arrays replace and null removes an inherited field.",
+      "maxLength": 4096,
+      "enum": [
+        "balloon",
+        "black-hole",
+        "boomerang",
+        "chilli",
+        "golden-horns",
+        "hotdog",
+        "magnifying-glass",
+        "meteor-shower",
+        "mushroom",
+        "spike-ball",
+        "sticky-bomb",
+        "bear-trap",
+        "syringe",
+        "fireworks",
+        "magnet",
+        "tin-can",
+        "bubble-shield",
+        "land-mine",
+        "jump-pad",
+        "sawblade",
+        "robo-ram",
+        "paintbrush",
+        "grappling-hook",
+        "fan",
+        "tornado",
+        "wings",
+        "jukebox",
+        "portal",
+        "snowflake",
+        "eggnog",
+        "santas-sleigh",
+        "snowball",
+        "snowman"
+      ]
+    },
+    "itemType": {
+      "type": "string",
+      "description": "Whether the item is helpful, harmful or neutral: positive, negative or neutral. Required without extends.",
+      "enum": [
+        "neutral",
+        "positive",
+        "negative"
+      ],
+      "enumDescriptions": [
+        "Neutral feedback and glow.",
+        "Positive feedback and glow.",
+        "Negative feedback and glow."
+      ]
+    },
+    "preventStacking": {
+      "type": "boolean",
+      "description": "Prevent another award of this item while it is active. Defaults to false."
+    },
+    "weight": {
+      "type": "number",
+      "description": "How often the mystery box picks this item compared with other items: 1 is normal, 2 is twice as often and 0.5 is half as often. Defaults to 1.",
+      "minimum": 0.1,
+      "maximum": 10.0
+    },
+    "presentation": {
+      "description": "Built-in item whose pickup sound and goat visual are used. Omit for neither; null removes inherited sound and visual.",
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Built-in item whose pickup sound and goat visual are used. Omit for neither; null removes inherited sound and visual.",
+          "enum": [
+            "balloon",
+            "black-hole",
+            "boomerang",
+            "chilli",
+            "golden-horns",
+            "hotdog",
+            "magnifying-glass",
+            "meteor-shower",
+            "mushroom",
+            "spike-ball",
+            "sticky-bomb",
+            "bear-trap",
+            "syringe",
+            "fireworks",
+            "magnet",
+            "tin-can",
+            "bubble-shield",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "robo-ram",
+            "paintbrush",
+            "grappling-hook",
+            "fan",
+            "tornado",
+            "wings",
+            "jukebox",
+            "portal",
+            "snowflake",
+            "eggnog",
+            "santas-sleigh",
+            "snowball",
+            "snowman"
+          ],
+          "enumDescriptions": [
+            "Balloon",
+            "Black Hole",
+            "Boomerang",
+            "Chilli",
+            "Golden Horns",
+            "Hotdog",
+            "Magnifying Glass",
+            "Meteor Shower",
+            "Mushroom",
+            "Spike Ball",
+            "Sticky Bomb",
+            "Bear Trap",
+            "Syringe",
+            "Fireworks",
+            "Magnet",
+            "Tin Can",
+            "Bubble Shield",
+            "Land Mine",
+            "Jump Pad",
+            "Sawblade",
+            "Robo Ram",
+            "Paintbrush",
+            "Grappling Hook",
+            "Fan",
+            "Tornado",
+            "Wings",
+            "Jukebox",
+            "Portal",
+            "Snowflake",
+            "Eggnog",
+            "Santa's Sleigh",
+            "Snowball",
+            "Snowman"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model": {
+      "description": "Optional custom art worn on the goat while this item is active. Other players see it only through Workshop; while unavailable they see presentation art, or nothing if presentation is omitted. Null removes inherited custom art.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "Self-contained glTF 2.0 .glb file beside manifest.json, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 10,000 triangles, 64 primitives, eight materials, 30,000 elements per accessor, 250,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque or alpha-cutout materials only (transparent materials are rejected). Animations, cameras and lights in the file are ignored, and models with bones are rejected. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
+              "maxLength": 4096
+            },
+            "offset": {
+              "type": "array",
+              "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -2 and 2.",
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -2.0,
+                "maximum": 2.0
+              }
+            },
+            "rotation": {
+              "type": "array",
+              "description": "Rotation as x, y and z in degrees relative to the attachment. Each axis is between -360 and 360.",
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": -360.0,
+                "maximum": 360.0
+              }
+            },
+            "scale": {
+              "type": "number",
+              "description": "Positive size multiplier, at most 25. Worn bounds must also fit 25 metres per axis.",
+              "default": 1.0,
+              "exclusiveMinimum": 0.0,
+              "maximum": 25.0
+            }
+          },
+          "description": "Optional custom art worn on the goat while this item is active. Other players see it only through Workshop; while unavailable they see presentation art, or nothing if presentation is omitted. Null removes inherited custom art."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pickupSound": {
+      "description": "Optional pickup .ogg or .wav file beside manifest.json, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-48,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Optional pickup .ogg or .wav file beside manifest.json, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-48,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
+          "maxLength": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "durationSeconds": {
+      "description": "Seconds the item lasts. Omit it and the item lasts until untilHit ends it, until its effects end on their own, or until you are knocked out. Null removes an inherited duration.",
+      "anyOf": [
+        {
+          "type": "number",
+          "description": "Seconds the item lasts. Omit it and the item lasts until untilHit ends it, until its effects end on their own, or until you are knocked out. Null removes an inherited duration.",
+          "minimum": 0.1,
+          "maximum": 600.0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "waitForGrounded": {
+      "type": "boolean",
+      "description": "Wait until the goat lands before the item starts. Defaults to false."
+    },
+    "untilHit": {
+      "type": "boolean",
+      "description": "End the item at your next successful hit, such as a damage boost that lasts one ram. Effects that change your own movement or controls, such as speed, cannot be used with it. Defaults to false."
+    },
+    "visual": {
+      "description": "Built-in art shown on the goat while the item lasts. It only changes looks. Null removes inherited art.",
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Built-in art shown on the goat while the item lasts. It only changes looks. Null removes inherited art.",
+          "enum": [
+            "chilli",
+            "syringe-speed",
+            "death-save-balloon",
+            "sticky-bomb-fuse",
+            "tin-can",
+            "spike-ball",
+            "magnet",
+            "fireworks",
+            "bear-trap",
+            "bubble-shield",
+            "wings",
+            "black-hole",
+            "land-mine",
+            "golden-horns",
+            "dizzy-stars"
+          ],
+          "enumDescriptions": [
+            "Chilli flames.",
+            "Speed syringe visual.",
+            "Balloon visual only; does not prevent death.",
+            "Bomb fuse visual only; does not create a bomb.",
+            "Tin can visual.",
+            "Spike ball visual only; use spiked or collision effects for gameplay.",
+            "Magnet visual only.",
+            "Firework rocket visual only.",
+            "Bear trap visual only; does not lock movement.",
+            "Bubble visual only; does not absorb hits.",
+            "Wings visual only; use wings for gameplay.",
+            "Crackling black hole energy visual only; does not create a black hole.",
+            "Land mine towed behind the goat, visual only; does not drop a mine.",
+            "Golden sparkles visual only; does not change damage.",
+            "Dizzy stars circling the goat's head, visual only; does not scramble steering."
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "description": "What the item does. Required without extends. An effects array replaces the full inherited array.",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/effect-speed"
+          },
+          {
+            "$ref": "#/$defs/effect-turn-speed"
+          },
+          {
+            "$ref": "#/$defs/effect-gravity"
+          },
+          {
+            "$ref": "#/$defs/effect-outgoing-damage"
+          },
+          {
+            "$ref": "#/$defs/effect-incoming-damage"
+          },
+          {
+            "$ref": "#/$defs/effect-knockback-taken"
+          },
+          {
+            "$ref": "#/$defs/effect-knockback-immunity"
+          },
+          {
+            "$ref": "#/$defs/effect-gravity-disabled"
+          },
+          {
+            "$ref": "#/$defs/effect-charge-rate"
+          },
+          {
+            "$ref": "#/$defs/effect-air-control"
+          },
+          {
+            "$ref": "#/$defs/effect-air-dash"
+          },
+          {
+            "$ref": "#/$defs/effect-scale"
+          },
+          {
+            "$ref": "#/$defs/effect-wings"
+          },
+          {
+            "$ref": "#/$defs/effect-groggy-controls"
+          },
+          {
+            "$ref": "#/$defs/effect-ground-hover"
+          },
+          {
+            "$ref": "#/$defs/effect-spiked"
+          },
+          {
+            "$ref": "#/$defs/effect-bubble-shield"
+          },
+          {
+            "$ref": "#/$defs/effect-forward-traction"
+          },
+          {
+            "$ref": "#/$defs/effect-periodic-self-damage"
+          },
+          {
+            "$ref": "#/$defs/effect-collision-damage"
+          },
+          {
+            "$ref": "#/$defs/effect-collision-knockback"
+          },
+          {
+            "$ref": "#/$defs/effect-collision-hitstop"
+          },
+          {
+            "$ref": "#/$defs/effect-charge-lock"
+          },
+          {
+            "$ref": "#/$defs/effect-visual"
+          },
+          {
+            "$ref": "#/$defs/effect-damage"
+          },
+          {
+            "$ref": "#/$defs/effect-knockback"
+          },
+          {
+            "$ref": "#/$defs/effect-world-event"
+          },
+          {
+            "$ref": "#/$defs/effect-spawn-hazard"
+          },
+          {
+            "$ref": "#/$defs/effect-hazard-on-charge"
+          },
+          {
+            "$ref": "#/$defs/effect-hazard-on-impact"
+          },
+          {
+            "$ref": "#/$defs/effect-sticky-bomb"
+          },
+          {
+            "$ref": "#/$defs/effect-grappling-hook"
+          },
+          {
+            "$ref": "#/$defs/effect-summon-goat"
+          },
+          {
+            "$ref": "#/$defs/effect-bear-trap"
+          },
+          {
+            "$ref": "#/$defs/effect-death-save"
+          },
+          {
+            "$ref": "#/$defs/effect-magnet-pull"
+          },
+          {
+            "$ref": "#/$defs/effect-movement-lock"
+          },
+          {
+            "$ref": "#/$defs/effect-delayed-knockback"
+          },
+          {
+            "$ref": "#/$defs/effect-snowball"
+          }
+        ]
+      }
+    }
+  },
+  "title": "GET RAMMED item pack",
+  "description": "Version-one item pack. Folder name supplies local identity; optional preview.png is the in-game and Workshop image. Unknown fields are rejected. Mystery-box rewards and specific grants from modes. Built-in extends names inherit settings; arrays replace and null removes an inherited field. Without extends, itemType and effects are required. Stat effects last as long as the item, so set durationSeconds or untilHit unless they should last until knockout. Ticked packs and items required by ticked modes are sent to other players. Required items enter the random pool only when ticked in Items. Manifests are limited to 16 KiB and depth 16; selected session items to 32 definitions and 48 KiB total.",
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "required": [
+            "extends"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "itemType",
+          "effects"
+        ],
+        "properties": {
+          "presentation": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "model": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "pickupSound": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "durationSeconds": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "visual": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "knockout-award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "pointsPerKnockout": {
+          "type": "integer",
+          "description": "Score awarded to the credited player for each knockout.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "leaderBonus": {
+          "type": "integer",
+          "description": "Extra score for knocking out a highest-positive-score player in FFA or a member of the sole leading team. Zero disables the bonus.",
+          "default": 0,
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "roleHolderBonus": {
+          "type": "integer",
+          "description": "Extra score for knocking out the role holder, independent of score leadership. Zero disables the bonus.",
+          "default": 0,
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      },
+      "description": "Award points to the credited attacker for knockouts, with optional leader and role-holder bonuses."
+    },
+    "knockout-penalty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "pointsLost": {
+          "type": "integer",
+          "description": "Score lost on each death. negativeScores controls whether scores can fall below zero.",
+          "default": 1,
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      },
+      "description": "Subtract points from every knockout victim, including uncredited deaths, during normal play and overtime."
+    },
+    "damage-dealt-award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {},
+      "description": "Award the attacker one point per rounded damage dealt to another goat, including damage from their items."
+    },
+    "damage-taken-award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {},
+      "description": "Award the victim one point per rounded damage from player-caused hits. Hazards placed by a player count; other self hits do not."
+    },
+    "charged-hit-grants-item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "minimumCharge": {
+          "type": "number",
+          "description": "Minimum ram charge ratio that grants the victim an item. 1 means full charge.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "minimumSpinSeconds": {
+          "type": "number",
+          "description": "Minimum roulette spin in seconds. A longer hit pause keeps the roulette spinning until the goat can move again.",
+          "default": 0.2,
+          "minimum": 0.05,
+          "maximum": 5.0
+        }
+      },
+      "description": "Give a charged ram victim a random item from the session item pool after a roulette spin."
+    },
+    "rotating-role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "rotationIntervalSeconds": {
+          "type": "number",
+          "description": "Seconds between role hand-offs during normal play.",
+          "default": 10.0,
+          "minimum": 1.0,
+          "maximum": 300.0
+        },
+        "suddenDeathRotationIntervalSeconds": {
+          "type": "number",
+          "description": "Seconds between role hand-offs during sudden death.",
+          "default": 6.0,
+          "minimum": 1.0,
+          "maximum": 300.0
+        }
+      },
+      "description": "Rotate a role between eligible goats or teams. The holder is marked on screen."
+    },
+    "player-effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "everyone": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        },
+        "role-holder": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires rotating-role.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        },
+        "hill-holder": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires hill-control.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        },
+        "bell-carrier": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires oddbell.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        },
+        "score-leaders": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the highest individual score, also in teams, and nobody while all scores are equal.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        },
+        "last-place": {
+          "type": "array",
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the lowest individual score, also in teams, and nobody while all scores are equal.",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              }
+            ]
+          }
+        }
+      },
+      "description": "Keep effects active while players match the chosen target."
+    },
+    "player-effects-override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "everyone": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role-holder": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires rotating-role.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires rotating-role.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hill-holder": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires hill-control.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires hill-control.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bell-carrier": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires oddbell.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Requires oddbell.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score-leaders": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the highest individual score, also in teams, and nobody while all scores are equal.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the highest individual score, also in teams, and nobody while all scores are equal.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last-place": {
+          "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the lowest individual score, also in teams, and nobody while all scores are equal.",
+          "anyOf": [
+            {
+              "type": "array",
+              "description": "Effects that last while a goat matches this target. Each effect type may appear only once per target. Selects every goat tied for the lowest individual score, also in teams, and nobody while all scores are equal.",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/effect-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-turn-speed"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-outgoing-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-incoming-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-taken"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-knockback-immunity"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-gravity-disabled"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-rate"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-control"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-air-dash"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-scale"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-wings"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-groggy-controls"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-ground-hover"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-spiked"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-bubble-shield"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-forward-traction"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-periodic-self-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-damage"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-knockback"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-collision-hitstop"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-charge-lock"
+                  },
+                  {
+                    "$ref": "#/$defs/effect-visual"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "Keep effects active while players match the chosen target."
+    },
+    "trigger-effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "onKnockout": {
+          "type": "array",
+          "description": "Actions when a goat is knocked out.",
+          "default": [],
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "who"
+            ],
+            "properties": {
+              "effects": {
+                "type": "array",
+                "description": "Actions applied once when the trigger fires, such as damage, knockback or a world event. Defaults to none.",
+                "default": [],
+                "minItems": 0,
+                "maxItems": 10,
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/effect-damage"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-knockback"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-world-event"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-spawn-hazard"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-charge"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-impact"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-sticky-bomb"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-grappling-hook"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-summon-goat"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-death-save"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-magnet-pull"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-delayed-knockback"
+                    }
+                  ]
+                }
+              },
+              "item": {
+                "type": "string",
+                "description": "Item to give when the trigger fires: a built-in item name, local:<folder>, workshop:<file-id>, or random to spin the normal item roulette. Omit it to give nothing. A goat already holding a non-stacking copy, or already spinning, gets nothing. Custom items are shared automatically, but enter the random pool only when ticked in Items.",
+                "oneOf": [
+                  {
+                    "enum": [
+                      "random",
+                      "balloon",
+                      "black-hole",
+                      "boomerang",
+                      "chilli",
+                      "",
+                      "golden-horns",
+                      "hotdog",
+                      "magnifying-glass",
+                      "meteor-shower",
+                      "mushroom",
+                      "spike-ball",
+                      "sticky-bomb",
+                      "bear-trap",
+                      "syringe",
+                      "fireworks",
+                      "magnet",
+                      "tin-can",
+                      "bubble-shield",
+                      "land-mine",
+                      "jump-pad",
+                      "sawblade",
+                      "robo-ram",
+                      "paintbrush",
+                      "grappling-hook",
+                      "fan",
+                      "tornado",
+                      "wings",
+                      "jukebox",
+                      "portal",
+                      "snowflake",
+                      "eggnog",
+                      "santas-sleigh",
+                      "snowball",
+                      "snowman"
+                    ]
+                  },
+                  {
+                    "pattern": "^local:[A-Za-z0-9-][A-Za-z0-9_-]{2,47}$"
+                  },
+                  {
+                    "pattern": "^workshop:[1-9][0-9]{0,19}$"
+                  }
+                ]
+              },
+              "who": {
+                "type": "string",
+                "description": "Who receives the actions. Attacker means the credited goat; uncredited knockouts skip it.",
+                "default": "attacker",
+                "enum": [
+                  "attacker",
+                  "victim"
+                ],
+                "enumDescriptions": [
+                  "The goat that dealt the hit or was credited with the knockout.",
+                  "The goat that was hit or knocked out. Knockout actions wait until the victim respawns."
+                ]
+              }
+            }
+          }
+        },
+        "onRamHit": {
+          "type": "array",
+          "description": "Actions when a goat rams another goat at or above a charge.",
+          "default": [],
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "who"
+            ],
+            "properties": {
+              "effects": {
+                "type": "array",
+                "description": "Actions applied once when the trigger fires, such as damage, knockback or a world event. Defaults to none.",
+                "default": [],
+                "minItems": 0,
+                "maxItems": 10,
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/effect-damage"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-knockback"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-world-event"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-spawn-hazard"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-charge"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-impact"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-sticky-bomb"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-grappling-hook"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-summon-goat"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-death-save"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-magnet-pull"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-delayed-knockback"
+                    }
+                  ]
+                }
+              },
+              "item": {
+                "type": "string",
+                "description": "Item to give when the trigger fires: a built-in item name, local:<folder>, workshop:<file-id>, or random to spin the normal item roulette. Omit it to give nothing. A goat already holding a non-stacking copy, or already spinning, gets nothing. Custom items are shared automatically, but enter the random pool only when ticked in Items.",
+                "oneOf": [
+                  {
+                    "enum": [
+                      "random",
+                      "balloon",
+                      "black-hole",
+                      "boomerang",
+                      "chilli",
+                      "",
+                      "golden-horns",
+                      "hotdog",
+                      "magnifying-glass",
+                      "meteor-shower",
+                      "mushroom",
+                      "spike-ball",
+                      "sticky-bomb",
+                      "bear-trap",
+                      "syringe",
+                      "fireworks",
+                      "magnet",
+                      "tin-can",
+                      "bubble-shield",
+                      "land-mine",
+                      "jump-pad",
+                      "sawblade",
+                      "robo-ram",
+                      "paintbrush",
+                      "grappling-hook",
+                      "fan",
+                      "tornado",
+                      "wings",
+                      "jukebox",
+                      "portal",
+                      "snowflake",
+                      "eggnog",
+                      "santas-sleigh",
+                      "snowball",
+                      "snowman"
+                    ]
+                  },
+                  {
+                    "pattern": "^local:[A-Za-z0-9-][A-Za-z0-9_-]{2,47}$"
+                  },
+                  {
+                    "pattern": "^workshop:[1-9][0-9]{0,19}$"
+                  }
+                ]
+              },
+              "who": {
+                "type": "string",
+                "description": "Who receives the actions.",
+                "default": "attacker",
+                "enum": [
+                  "attacker",
+                  "victim"
+                ],
+                "enumDescriptions": [
+                  "The goat that dealt the hit or was credited with the knockout.",
+                  "The goat that was hit or knocked out. Knockout actions wait until the victim respawns."
+                ]
+              },
+              "minimumCharge": {
+                "type": "number",
+                "description": "Minimum ram charge that fires the trigger. 0 fires on every ram; 1 needs a full charge.",
+                "default": 1.0,
+                "minimum": 0.0,
+                "maximum": 1.0
+              }
+            }
+          }
+        },
+        "every": {
+          "type": "array",
+          "description": "Actions repeated on a timer for every goat matching a target.",
+          "default": [],
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "effects": {
+                "type": "array",
+                "description": "Actions applied once when the trigger fires, such as damage, knockback or a world event. Defaults to none.",
+                "default": [],
+                "minItems": 0,
+                "maxItems": 10,
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/effect-damage"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-knockback"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-world-event"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-spawn-hazard"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-charge"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-impact"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-sticky-bomb"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-grappling-hook"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-summon-goat"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-death-save"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-magnet-pull"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-delayed-knockback"
+                    }
+                  ]
+                }
+              },
+              "item": {
+                "type": "string",
+                "description": "Item to give when the trigger fires: a built-in item name, local:<folder>, workshop:<file-id>, or random to spin the normal item roulette. Omit it to give nothing. A goat already holding a non-stacking copy, or already spinning, gets nothing. Custom items are shared automatically, but enter the random pool only when ticked in Items.",
+                "oneOf": [
+                  {
+                    "enum": [
+                      "random",
+                      "balloon",
+                      "black-hole",
+                      "boomerang",
+                      "chilli",
+                      "",
+                      "golden-horns",
+                      "hotdog",
+                      "magnifying-glass",
+                      "meteor-shower",
+                      "mushroom",
+                      "spike-ball",
+                      "sticky-bomb",
+                      "bear-trap",
+                      "syringe",
+                      "fireworks",
+                      "magnet",
+                      "tin-can",
+                      "bubble-shield",
+                      "land-mine",
+                      "jump-pad",
+                      "sawblade",
+                      "robo-ram",
+                      "paintbrush",
+                      "grappling-hook",
+                      "fan",
+                      "tornado",
+                      "wings",
+                      "jukebox",
+                      "portal",
+                      "snowflake",
+                      "eggnog",
+                      "santas-sleigh",
+                      "snowball",
+                      "snowman"
+                    ]
+                  },
+                  {
+                    "pattern": "^local:[A-Za-z0-9-][A-Za-z0-9_-]{2,47}$"
+                  },
+                  {
+                    "pattern": "^workshop:[1-9][0-9]{0,19}$"
+                  }
+                ]
+              },
+              "target": {
+                "type": "string",
+                "description": "Which goats receive the actions. role-holder requires rotating-role, hill-holder requires hill-control and bell-carrier requires oddbell.",
+                "default": "everyone",
+                "enum": [
+                  "role-holder",
+                  "hill-holder",
+                  "bell-carrier",
+                  "score-leaders",
+                  "last-place",
+                  "everyone"
+                ],
+                "enumDescriptions": [
+                  "The rotating role holder. Requires rotating-role.",
+                  "The current hill holder. Requires hill-control.",
+                  "The current Oddbell carrier. Requires oddbell.",
+                  "Every eligible player tied for the highest individual scoreboard score, also in teams. Selects nobody while every eligible contestant has the same score.",
+                  "Every eligible player tied for the lowest individual scoreboard score, also in teams. Selects nobody while every eligible contestant has the same score.",
+                  "Every goat playing the round, except summoned and eliminated goats."
+                ]
+              },
+              "seconds": {
+                "type": "number",
+                "description": "Seconds between firings during play. The first firing is one interval after the round starts.",
+                "default": 20.0,
+                "minimum": 1.0,
+                "maximum": 600.0
+              }
+            }
+          }
+        },
+        "onRoundStart": {
+          "type": "array",
+          "description": "Actions once when each round's play begins, for every goat matching a target.",
+          "default": [],
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "effects": {
+                "type": "array",
+                "description": "Actions applied once when the trigger fires, such as damage, knockback or a world event. Defaults to none.",
+                "default": [],
+                "minItems": 0,
+                "maxItems": 10,
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/effect-damage"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-knockback"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-world-event"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-spawn-hazard"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-charge"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-hazard-on-impact"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-sticky-bomb"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-grappling-hook"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-summon-goat"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-death-save"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-magnet-pull"
+                    },
+                    {
+                      "$ref": "#/$defs/effect-delayed-knockback"
+                    }
+                  ]
+                }
+              },
+              "item": {
+                "type": "string",
+                "description": "Item to give when the trigger fires: a built-in item name, local:<folder>, workshop:<file-id>, or random to spin the normal item roulette. Omit it to give nothing. A goat already holding a non-stacking copy, or already spinning, gets nothing. Custom items are shared automatically, but enter the random pool only when ticked in Items.",
+                "oneOf": [
+                  {
+                    "enum": [
+                      "random",
+                      "balloon",
+                      "black-hole",
+                      "boomerang",
+                      "chilli",
+                      "",
+                      "golden-horns",
+                      "hotdog",
+                      "magnifying-glass",
+                      "meteor-shower",
+                      "mushroom",
+                      "spike-ball",
+                      "sticky-bomb",
+                      "bear-trap",
+                      "syringe",
+                      "fireworks",
+                      "magnet",
+                      "tin-can",
+                      "bubble-shield",
+                      "land-mine",
+                      "jump-pad",
+                      "sawblade",
+                      "robo-ram",
+                      "paintbrush",
+                      "grappling-hook",
+                      "fan",
+                      "tornado",
+                      "wings",
+                      "jukebox",
+                      "portal",
+                      "snowflake",
+                      "eggnog",
+                      "santas-sleigh",
+                      "snowball",
+                      "snowman"
+                    ]
+                  },
+                  {
+                    "pattern": "^local:[A-Za-z0-9-][A-Za-z0-9_-]{2,47}$"
+                  },
+                  {
+                    "pattern": "^workshop:[1-9][0-9]{0,19}$"
+                  }
+                ]
+              },
+              "target": {
+                "type": "string",
+                "description": "Which goats receive the actions. role-holder requires rotating-role, hill-holder requires hill-control and bell-carrier requires oddbell.",
+                "default": "everyone",
+                "enum": [
+                  "role-holder",
+                  "hill-holder",
+                  "bell-carrier",
+                  "score-leaders",
+                  "last-place",
+                  "everyone"
+                ],
+                "enumDescriptions": [
+                  "The rotating role holder. Requires rotating-role.",
+                  "The current hill holder. Requires hill-control.",
+                  "The current Oddbell carrier. Requires oddbell.",
+                  "Every eligible player tied for the highest individual scoreboard score, also in teams. Selects nobody while every eligible contestant has the same score.",
+                  "Every eligible player tied for the lowest individual scoreboard score, also in teams. Selects nobody while every eligible contestant has the same score.",
+                  "Every goat playing the round, except summoned and eliminated goats."
+                ]
+              }
+            }
+          }
+        }
+      },
+      "description": "When something happens, do something once: at round start, on knockouts, charged rams or a timer, apply effects such as hazards or a summoned goat, or grant an item."
+    },
+    "hill-control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "minStopSeconds": {
+          "type": "number",
+          "description": "Shortest time the hill stays at each stop. The round is shared out across the map's stops, but the hill never stays shorter than this.",
+          "default": 5.0,
+          "minimum": 0.1,
+          "maximum": 120.0
+        },
+        "maxStopSeconds": {
+          "type": "number",
+          "description": "Longest time the hill stays at each stop. On maps with few stops the hill loops around again rather than waiting longer than this.",
+          "default": 20.0,
+          "minimum": 0.1,
+          "maximum": 120.0
+        },
+        "glideSeconds": {
+          "type": "number",
+          "description": "Seconds for each straight glide to the next stop, including the closing segment.",
+          "default": 4.5,
+          "minimum": 0.1,
+          "maximum": 30.0
+        },
+        "tickSeconds": {
+          "type": "number",
+          "description": "Seconds between score ticks while a goat holds the hill.",
+          "default": 0.5,
+          "minimum": 0.05,
+          "maximum": 10.0
+        },
+        "pointsPerTick": {
+          "type": "integer",
+          "description": "Points awarded to the hill holder on each tick.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "radius": {
+          "type": "number",
+          "description": "Hill radius in metres along its ground plane. Occupants must also be within 3m vertically.",
+          "default": 5.0,
+          "minimum": 0.5,
+          "maximum": 30.0
+        },
+        "rammerWindowSeconds": {
+          "type": "number",
+          "description": "Seconds after the latest hit from another player during which the attacker gets first chance to take the hill if still inside.",
+          "default": 2.0,
+          "minimum": 0.05,
+          "maximum": 10.0
+        }
+      },
+      "description": "Move a hill along the map route. Its holder earns points; recent attackers inside the hill get transfer priority."
+    },
+    "oddbell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "tickSeconds": {
+          "type": "number",
+          "description": "Seconds between score ticks while carrying the bell.",
+          "default": 0.5,
+          "minimum": 0.05,
+          "maximum": 10.0
+        },
+        "pointsPerTick": {
+          "type": "integer",
+          "description": "Points awarded to the bell carrier on each tick.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "pickupRadius": {
+          "type": "number",
+          "description": "Pickup distance in metres along the ground plane, with 3m vertical reach.",
+          "default": 2.5,
+          "minimum": 0.1,
+          "maximum": 10.0
+        },
+        "dropDamagePercent": {
+          "type": "number",
+          "description": "When another player hits the bell carrier and leaves them at this damage % or higher, the bell is knocked loose.",
+          "default": 60.0,
+          "minimum": 0.0,
+          "maximum": 500.0
+        },
+        "dropperCooldownSeconds": {
+          "type": "number",
+          "description": "Seconds after dropping before the previous carrier can pick up again.",
+          "default": 1.5,
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "dropDistance": {
+          "type": "number",
+          "description": "How far in metres a knocked-loose bell flies from its carrier. It lands closer when that spot is off the map.",
+          "default": 3.5,
+          "minimum": 0.0,
+          "maximum": 20.0
+        },
+        "dropTossHeight": {
+          "type": "number",
+          "description": "How high in metres a knocked-loose bell flies before falling back down.",
+          "default": 2.0,
+          "minimum": 0.05,
+          "maximum": 20.0
+        },
+        "fallHeight": {
+          "type": "number",
+          "description": "Metres above the selected safe-ground anchor.",
+          "default": 50.0,
+          "minimum": 0.1,
+          "maximum": 200.0
+        },
+        "fallSeconds": {
+          "type": "number",
+          "description": "Seconds for a respawning bell to fall to its landing spot, accelerating like a dropped object.",
+          "default": 1.3,
+          "minimum": 0.05,
+          "maximum": 10.0
+        },
+        "fallSideDistance": {
+          "type": "number",
+          "description": "How far to the side in metres a bell starts its fall from the sky, so it dives in at an angle.",
+          "default": 8.0,
+          "minimum": 0.0,
+          "maximum": 50.0
+        },
+        "supportTolerance": {
+          "type": "number",
+          "description": "Maximum change in support height in metres before a loose bell drops back in nearby.",
+          "default": 0.75,
+          "minimum": 0.05,
+          "maximum": 5.0
+        }
+      },
+      "description": "Carry one bell to earn points over time. A hit that leaves the carrier badly damaged knocks it loose; unsafe bells fall back onto safe ground."
+    },
+    "bell-battle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "startBellCount": {
+          "type": "integer",
+          "description": "Bells spawned at round start. Must not exceed maxLooseBells.",
+          "default": 6,
+          "minimum": 1.0,
+          "maximum": 64.0
+        },
+        "spawnIntervalSeconds": {
+          "type": "number",
+          "description": "Seconds between attempts to add one new bell while below the loose/falling cap.",
+          "default": 4.0,
+          "minimum": 0.05,
+          "maximum": 120.0
+        },
+        "maxLooseBells": {
+          "type": "integer",
+          "description": "Maximum loose and falling bells for timed spawns. Releasing held bells may exceed this cap.",
+          "default": 10,
+          "minimum": 1.0,
+          "maximum": 64.0
+        },
+        "scatterRadius": {
+          "type": "number",
+          "description": "Bells land around the map's item spawn spots. This adds extra spread in metres around each spot.",
+          "default": 2.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "spotSearchAttempts": {
+          "type": "integer",
+          "description": "Attempts to find a safe landing spot for each bell.",
+          "default": 24,
+          "minimum": 1.0,
+          "maximum": 64.0
+        },
+        "minimumBellSpacing": {
+          "type": "number",
+          "description": "Preferred horizontal spacing in metres between loose/falling landing spots. Best effort on small maps.",
+          "default": 2.0,
+          "minimum": 0.0,
+          "maximum": 20.0
+        },
+        "minimumDropDamagePercent": {
+          "type": "number",
+          "description": "When another player hits you, you only drop bells if the hit leaves you at this damage % or higher. Weaker hits still add damage.",
+          "default": 50.0,
+          "minimum": 0.0,
+          "maximum": 500.0
+        },
+        "heavyDamagePercent": {
+          "type": "number",
+          "description": "When another player hits you and leaves you at this damage % or higher, you drop one extra bell.",
+          "default": 120.0,
+          "minimum": 0.0,
+          "maximum": 500.0
+        },
+        "hardHitMinimumCharge": {
+          "type": "number",
+          "description": "A hit charged at least this much (0 to 1, where 1 is full charge) drops one extra bell.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "dropDistance": {
+          "type": "number",
+          "description": "How far in metres bells fly out of a goat that gets hit. They land closer when that spot is off the map.",
+          "default": 4.0,
+          "minimum": 0.0,
+          "maximum": 20.0
+        },
+        "dropTossHeight": {
+          "type": "number",
+          "description": "How high in metres bells fly out of a goat that gets hit before falling back down.",
+          "default": 2.5,
+          "minimum": 0.05,
+          "maximum": 20.0
+        },
+        "knockoutDropCount": {
+          "type": "integer",
+          "description": "The most bells you drop when knocked out. You keep the rest.",
+          "default": 3,
+          "minimum": 0.0,
+          "maximum": 64.0
+        },
+        "pickupRadius": {
+          "type": "number",
+          "description": "Pickup radius in metres along the ground plane, with the shared 3m vertical reach.",
+          "default": 1.5,
+          "minimum": 0.1,
+          "maximum": 10.0
+        },
+        "botCombatRadius": {
+          "type": "number",
+          "description": "Bots may stop collecting to fight an opponent within this distance in metres.",
+          "default": 4.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "fallHeight": {
+          "type": "number",
+          "description": "Metres above the safe landing spot where each bell begins its fall.",
+          "default": 50.0,
+          "minimum": 0.1,
+          "maximum": 200.0
+        },
+        "fallSeconds": {
+          "type": "number",
+          "description": "Seconds for a bell to fall to its landing spot, accelerating like a dropped object.",
+          "default": 1.3,
+          "minimum": 0.05,
+          "maximum": 10.0
+        },
+        "fallSideDistance": {
+          "type": "number",
+          "description": "How far to the side in metres a bell starts its fall from the sky, so it dives in at an angle.",
+          "default": 8.0,
+          "minimum": 0.0,
+          "maximum": 50.0
+        },
+        "fallStaggerSeconds": {
+          "type": "number",
+          "description": "Seconds between each bell when several fall from the sky at once, such as at round start.",
+          "default": 0.3,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "supportTolerance": {
+          "type": "number",
+          "description": "Maximum change in support height in metres before a loose bell drops back in nearby.",
+          "default": 0.75,
+          "minimum": 0.05,
+          "maximum": 5.0
+        },
+        "beaconHeight": {
+          "type": "number",
+          "description": "Height in metres of the marker above a loose bell. The camera does not follow loose bells.",
+          "default": 3.0,
+          "minimum": 0.1,
+          "maximum": 20.0
+        }
+      },
+      "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak."
+    },
+    "gift-giving": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "startingGifts": {
+          "type": "integer",
+          "description": "Gifts every goat starts the round with. Goats who join mid-round arrive with this many too.",
+          "default": 5,
+          "minimum": 1.0,
+          "maximum": 99.0
+        },
+        "giftsPerHit": {
+          "type": "integer",
+          "description": "Gifts you hand to a goat each time you hit it, including with your items. You can only give gifts you still have.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 99.0
+        },
+        "knockoutGifts": {
+          "type": "integer",
+          "description": "Extra gifts a goat gets each time it is knocked out, however it happened. 0 turns this off.",
+          "default": 2,
+          "minimum": 0.0,
+          "maximum": 99.0
+        }
+      },
+      "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false and endless respawns."
+    },
+    "snow-fight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "baseSnowmen": {
+          "type": "integer",
+          "description": "How many snowmen stay on the map at once in a 2-player round. Cannot be higher than maxSnowmen.",
+          "default": 2,
+          "minimum": 1.0,
+          "maximum": 16.0
+        },
+        "extraSnowmenPerPlayer": {
+          "type": "number",
+          "description": "Extra snowmen added for each player beyond 2, rounded to the nearest whole number.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 4.0
+        },
+        "maxSnowmen": {
+          "type": "integer",
+          "description": "The most snowmen the mode keeps on the map at once, no matter how many players are in the round.",
+          "default": 6,
+          "minimum": 1.0,
+          "maximum": 16.0
+        },
+        "respawnDelaySeconds": {
+          "type": "number",
+          "description": "Seconds after a snowman is destroyed or melts before a new one drops from the sky.",
+          "default": 3.0,
+          "minimum": 0.0,
+          "maximum": 60.0
+        },
+        "spawnStaggerSeconds": {
+          "type": "number",
+          "description": "Seconds between each snowman when several drop from the sky at once, such as at round start.",
+          "default": 0.35,
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "scatterRadius": {
+          "type": "number",
+          "description": "Snowmen land around the map's item spawn spots. This adds extra spread in metres around each spot.",
+          "default": 2.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "spotSearchAttempts": {
+          "type": "integer",
+          "description": "How many spots the game checks to find clear ground for a dropping snowman.",
+          "default": 24,
+          "minimum": 1.0,
+          "maximum": 64.0
+        },
+        "minimumSnowmanSpacing": {
+          "type": "number",
+          "description": "Preferred distance in metres to keep between snowmen when picking a landing spot.",
+          "default": 5.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "minimumGoatSpacing": {
+          "type": "number",
+          "description": "Preferred distance in metres to keep away from goats when dropping a new snowman.",
+          "default": 5.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "pointsPerSnowman": {
+          "type": "integer",
+          "description": "Points earned when you destroy a snowman spawned by this mode. Snowmen placed by the Snowman item do not score.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 99.0
+        },
+        "botCombatRadius": {
+          "type": "number",
+          "description": "Distance in metres at which bots stop hunting snowmen to fight a nearby opponent.",
+          "default": 4.5,
+          "minimum": 0.0,
+          "maximum": 30.0
+        }
+      },
+      "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns and a round timer."
+    },
+    "effect-speed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "speed",
+          "description": "Multiply movement speed."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Movement speed multiplier. 1 keeps normal speed.",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply movement speed."
+    },
+    "effect-turn-speed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "turn-speed",
+          "description": "Multiply steering speed."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Steering speed multiplier. 1 keeps normal turning.",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply steering speed."
+    },
+    "effect-gravity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "gravity",
+          "description": "Multiply gravity force for a moon party or heavier goats."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Gravity force multiplier. 0 removes gravity force; 1 is normal.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply gravity force for a moon party or heavier goats."
+    },
+    "effect-outgoing-damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "outgoing-damage",
+          "description": "Multiply damage dealt to other goats."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Outgoing damage multiplier. 1 keeps normal damage.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply damage dealt to other goats."
+    },
+    "effect-incoming-damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "incoming-damage",
+          "description": "Multiply damage received."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Incoming damage multiplier. 0 prevents damage.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply damage received."
+    },
+    "effect-knockback-taken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "knockback-taken",
+          "description": "Multiply how far hits launch the goat."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Defensive force multiplier for knockback received. 0 resists all force.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply how far hits launch the goat."
+    },
+    "effect-knockback-immunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "knockback-immunity",
+          "description": "Prevent knockback while targeted."
+        }
+      },
+      "description": "Prevent knockback while targeted."
+    },
+    "effect-gravity-disabled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "gravity-disabled",
+          "description": "Disable gravity while targeted."
+        }
+      },
+      "description": "Disable gravity while targeted."
+    },
+    "effect-charge-rate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "charge-rate",
+          "description": "Multiply charge rate."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Charge rate multiplier. Larger values charge faster.",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply charge rate."
+    },
+    "effect-air-control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "multiplier"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "air-control",
+          "description": "Multiply how hard the goat can steer in the air."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Steering control in the air. Larger values steer harder mid-air; 0 removes air steering.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "operation": {
+          "type": "string",
+          "description": "How to change the stat. multiplier supplies the amount.",
+          "default": "multiply",
+          "enum": [
+            "add-flat",
+            "additive-percent",
+            "multiply",
+            "post-multiply",
+            "override",
+            "min-clamp",
+            "max-clamp"
+          ],
+          "enumDescriptions": [
+            "Add the amount to the normal value.",
+            "Add a fraction of the normal value. 0.5 adds 50%.",
+            "Multiply the normal value by the amount.",
+            "Multiply the result after add-flat, additive-percent and multiply changes.",
+            "Replace the normal value with the amount.",
+            "Keep the value at or above the amount.",
+            "Keep the value at or below the amount."
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same stat. Higher values win; equal values use the last applied change.",
+          "default": 0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        }
+      },
+      "description": "Multiply how hard the goat can steer in the air."
+    },
+    "effect-air-dash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "air-dash",
+          "description": "Add extra dashes the goat can make in the air before landing. They are ready to use straight away."
+        },
+        "extraDashes": {
+          "type": "integer",
+          "description": "Extra dashes the goat can make in the air before landing.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 5.0
+        }
+      },
+      "description": "Add extra dashes the goat can make in the air before landing. They are ready to use straight away."
+    },
+    "effect-scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "scale",
+          "description": "Multiply size, stacking with items. Size changes slow smoothly to a stop and play the usual size-change sound and animation."
+        },
+        "multiplier": {
+          "type": "number",
+          "description": "Scale multiplier stacked onto the player's current size. Overlapping size effects multiply.",
+          "default": 1.5,
+          "minimum": 0.25,
+          "maximum": 3.0
+        },
+        "tweenSeconds": {
+          "type": "number",
+          "description": "Time to ease into/out of the scaled size.",
+          "default": 0.2,
+          "minimum": 0.0,
+          "maximum": 2.0
+        },
+        "ease": {
+          "type": "string",
+          "description": "How the size change speeds up or slows down.",
+          "default": "out-sine",
+          "enum": [
+            "linear",
+            "in-sine",
+            "out-sine",
+            "in-out-sine"
+          ],
+          "enumDescriptions": [
+            "Constant speed.",
+            "Accelerate smoothly.",
+            "Decelerate smoothly.",
+            "Accelerate and decelerate smoothly."
+          ]
+        }
+      },
+      "description": "Multiply size, stacking with items. Size changes slow smoothly to a stop and play the usual size-change sound and animation."
+    },
+    "effect-wings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "wings",
+          "description": "Allow hops and add lift to grounded charged rams. Add a visual effect for wings art."
+        },
+        "hopSpeed": {
+          "type": "number",
+          "description": "Hop launch speed in metres per second. Replaces falling velocity on each flap.",
+          "default": 28.0,
+          "minimum": 0.01,
+          "maximum": 60.0
+        },
+        "hopAngle": {
+          "type": "number",
+          "description": "Hop angle above the player's horizontal movement plane, in degrees.",
+          "default": 55.0,
+          "minimum": 1.0,
+          "maximum": 89.0
+        },
+        "hopCooldownSeconds": {
+          "type": "number",
+          "description": "Seconds between grounded or airborne hops. There is no hop count limit.",
+          "default": 0.45,
+          "minimum": 0.01,
+          "maximum": 10.0
+        },
+        "chargedLift": {
+          "type": "number",
+          "description": "Extra upward launch speed at full charge. Weaker grounded rams get proportionally less lift.",
+          "default": 18.0,
+          "minimum": 0.0,
+          "maximum": 60.0
+        }
+      },
+      "description": "Allow hops and add lift to grounded charged rams. Add a visual effect for wings art."
+    },
+    "effect-groggy-controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "groggy-controls",
+          "description": "Make steering backwards, with a chance to flip every time the goat lets go and presses movement again. Steering also wanders and turns sluggishly, and walking or dashing too far in one go trips the goat over."
+        },
+        "flipChance": {
+          "type": "number",
+          "description": "Chance from 0 to 1 that steering flips between backwards and normal each time the goat lets go of movement and presses it again. Steering starts backwards.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "swayAngle": {
+          "type": "number",
+          "description": "How far steering wanders either side of the held direction, in degrees.",
+          "default": 35.0,
+          "minimum": 0.0,
+          "maximum": 90.0
+        },
+        "swayFrequency": {
+          "type": "number",
+          "description": "How quickly steering wanders, in cycles per second.",
+          "default": 0.7,
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "steeringResponse": {
+          "type": "number",
+          "description": "How quickly steering catches up with the held direction. Lower values feel more sluggish.",
+          "default": 4.0,
+          "minimum": 0.1,
+          "maximum": 60.0
+        },
+        "stumbleDistanceMin": {
+          "type": "number",
+          "description": "Shortest distance in metres the goat can walk or dash in one go before it trips. Letting go of movement starts the count again.",
+          "default": 12.0,
+          "minimum": 0.5,
+          "maximum": 100.0
+        },
+        "stumbleDistanceMax": {
+          "type": "number",
+          "description": "Longest distance in metres the goat can walk or dash in one go before it trips. Each trip picks a new distance between the shortest and longest.",
+          "default": 30.0,
+          "minimum": 0.5,
+          "maximum": 100.0
+        },
+        "stumbleSeconds": {
+          "type": "number",
+          "description": "Seconds the goat tumbles over before it can get back up.",
+          "default": 0.9,
+          "minimum": 0.1,
+          "maximum": 5.0
+        },
+        "stumbleSpinSpeed": {
+          "type": "number",
+          "description": "How fast the goat spins when it trips, in degrees per second.",
+          "default": 540.0,
+          "minimum": 0.0,
+          "maximum": 2000.0
+        },
+        "stumbleHopSpeed": {
+          "type": "number",
+          "description": "How high the goat pops up when it trips.",
+          "default": 4.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "stumbleMaxRollSpeed": {
+          "type": "number",
+          "description": "Fastest the goat keeps rolling when it trips, in metres per second. A trip while walking keeps its speed; a trip mid-dash slows down to this.",
+          "default": 15.0,
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      },
+      "description": "Make steering backwards, with a chance to flip every time the goat lets go and presses movement again. Steering also wanders and turns sluggishly, and walking or dashing too far in one go trips the goat over."
+    },
+    "effect-ground-hover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ground-hover",
+          "description": "Disable gravity and follow the ground at a chosen height."
+        },
+        "hoverHeight": {
+          "type": "number",
+          "description": "Height in metres above the ground.",
+          "default": 0.35,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "recoveryProbeHeight": {
+          "type": "number",
+          "description": "Height in metres above the goat's feet where the downward ground search starts.",
+          "default": 3.0,
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "groundProbeDistance": {
+          "type": "number",
+          "description": "How far to search downward for ground, in metres.",
+          "default": 25.0,
+          "minimum": 0.0,
+          "maximum": 50.0
+        },
+        "maximumCorrectionSpeed": {
+          "type": "number",
+          "description": "Maximum up or down movement speed in metres per second while following the ground. Horizontal ram movement stays the same.",
+          "default": 12.0,
+          "minimum": 0.0,
+          "maximum": 50.0
+        }
+      },
+      "description": "Disable gravity and follow the ground at a chosen height."
+    },
+    "effect-spiked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "spiked",
+          "description": "Pop an unused death-save balloon on contact. Does not add collision damage or art."
+        }
+      },
+      "description": "Pop an unused death-save balloon on contact. Does not add collision damage or art."
+    },
+    "effect-bubble-shield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "bubble-shield",
+          "description": "Absorb one hit and knock nearby goats away. Replenishes only on a new targeting period or reset."
+        },
+        "shockwaveRadius": {
+          "type": "number",
+          "description": "Radius in meters around the shielded player that the pop shockwave reaches.",
+          "default": 6.0,
+          "minimum": 0.1,
+          "maximum": 30.0
+        },
+        "shockwaveForce": {
+          "type": "number",
+          "description": "Knockback force applied to a goat at the centre of the shockwave.",
+          "default": 60.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "edgeForceMultiplier": {
+          "type": "number",
+          "description": "Force multiplier at the shockwave's edge. Players in between are scaled linearly toward it.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "minimumLaunchSpeed": {
+          "type": "number",
+          "description": "Minimum horizontal launch speed in m/s for every goat the shockwave reaches. Damage scaling and defense can only push goats faster than this, so low-damage goats are still knocked clear.",
+          "default": 25.0,
+          "minimum": 0.0,
+          "maximum": 60.0
+        },
+        "upwardBias": {
+          "type": "number",
+          "description": "How much the shockwave pushes upward as well as outward.",
+          "default": 0.3,
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "description": "Absorb one hit and knock nearby goats away. Replenishes only on a new targeting period or reset."
+    },
+    "effect-forward-traction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "forward-traction",
+          "description": "Steer forward with an optional minimum throttle."
+        },
+        "minimumThrottle": {
+          "type": "number",
+          "description": "Minimum fraction of modified movement speed, including with no input. Zero allows stopping.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "description": "Steer forward with an optional minimum throttle."
+    },
+    "effect-periodic-self-damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "periodic-self-damage",
+          "description": "Apply damage to the selected goat at regular intervals."
+        },
+        "damagePerTick": {
+          "type": "number",
+          "description": "Damage applied per tick.",
+          "default": 2.0,
+          "minimum": 0.1,
+          "maximum": 100.0
+        },
+        "tickIntervalSeconds": {
+          "type": "number",
+          "description": "Seconds between each damage tick.",
+          "default": 1.0,
+          "minimum": 0.1,
+          "maximum": 60.0
+        }
+      },
+      "description": "Apply damage to the selected goat at regular intervals."
+    },
+    "effect-collision-damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "collision-damage",
+          "description": "Deal damage on body contact and optionally counter incoming charges."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same contact-damage setting. Higher values win.",
+          "default": 0,
+          "minimum": -1000.0,
+          "maximum": 1000.0
+        },
+        "enableCollisionDamageVsPlayers": {
+          "type": "boolean",
+          "description": "Allows repeated collision contacts to damage other players while this effect is active.",
+          "default": true
+        },
+        "flatDamage": {
+          "type": "number",
+          "description": "Flat damage added after speed-based damage, before this effect's multiplier.",
+          "default": 6.0,
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "collisionDamageMultiplier": {
+          "type": "number",
+          "description": "Multiplier applied to collision damage after the flat damage is added. 1 leaves it unchanged.",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "perTargetCooldownSeconds": {
+          "type": "number",
+          "description": "Minimum time before this attacker can damage the same player again through collision.",
+          "default": 0.25,
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "counterChargeAttacks": {
+          "type": "boolean",
+          "description": "When enabled, an incoming dash charge is cancelled and contact damage is dealt back to the attacker instead of flinging this player.",
+          "default": true
+        },
+        "chargeCounterMaxForce": {
+          "type": "number",
+          "description": "Maximum incoming charge force this player can absorb. Stronger charges still fling this player, but the attacker still takes contact damage.",
+          "default": 45.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        }
+      },
+      "description": "Deal damage on body contact and optionally counter incoming charges."
+    },
+    "effect-collision-knockback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "collision-knockback",
+          "description": "Apply configured force and recoil on body contact."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the same contact-knockback setting. Higher values win.",
+          "default": 0,
+          "minimum": -1000.0,
+          "maximum": 1000.0
+        },
+        "enableCollisionKnockback": {
+          "type": "boolean",
+          "description": "Replaces normal ram force with the configured collision force while this effect is active.",
+          "default": true
+        },
+        "collisionKnockbackForce": {
+          "type": "number",
+          "description": "Force applied on body contact while this effect is active.",
+          "default": 28.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "collisionKnockbackUpwardBias": {
+          "type": "number",
+          "description": "Upward component added to the direction of forced collision knockback. 0 is flat; 1 is strongly upward.",
+          "default": 0.12,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "selfRecoilForce": {
+          "type": "number",
+          "description": "Speed applied back to the attacker in the opposite direction after a forced collision hit.",
+          "default": 6.0,
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "selfRecoilSeconds": {
+          "type": "number",
+          "description": "Seconds the attacker recoils after a forced collision hit. Steering and forward movement pause during recoil. 0 keeps normal movement.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 5.0
+        }
+      },
+      "description": "Apply configured force and recoil on body contact."
+    },
+    "effect-collision-hitstop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "collision-hitstop",
+          "description": "Change how strongly and how long body contact pauses movement."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority when several effects replace the minimum hit-pause duration. Higher values win.",
+          "default": 0,
+          "minimum": -1000.0,
+          "maximum": 1000.0
+        },
+        "hitstopForceMultiplier": {
+          "type": "number",
+          "description": "Multiply how strongly the hit pauses movement. 1 keeps the usual strength.",
+          "default": 1.8,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "hitstopMinSeconds": {
+          "type": "number",
+          "description": "Minimum movement-pause duration in seconds for hits while this effect is active.",
+          "default": 0.06,
+          "minimum": 0.0,
+          "maximum": 0.25
+        }
+      },
+      "description": "Change how strongly and how long body contact pauses movement."
+    },
+    "effect-charge-lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "charge-lock",
+          "description": "Prevent manual charging and dashing while preserving normal movement."
+        }
+      },
+      "description": "Prevent manual charging and dashing while preserving normal movement."
+    },
+    "effect-visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "visualTag"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "visual",
+          "description": "Show built-in art on the goat, such as chilli flames. It only changes looks."
+        },
+        "visualTag": {
+          "type": "string",
+          "description": "Built-in art shown on the goat until the effect ends. It only changes looks.",
+          "enum": [
+            "chilli",
+            "syringe-speed",
+            "death-save-balloon",
+            "sticky-bomb-fuse",
+            "tin-can",
+            "spike-ball",
+            "magnet",
+            "fireworks",
+            "bear-trap",
+            "bubble-shield",
+            "wings",
+            "black-hole",
+            "land-mine",
+            "golden-horns",
+            "dizzy-stars"
+          ],
+          "enumDescriptions": [
+            "Chilli flames.",
+            "Speed syringe visual.",
+            "Balloon visual only; does not prevent death.",
+            "Bomb fuse visual only; does not create a bomb.",
+            "Tin can visual.",
+            "Spike ball visual only; use spiked or collision effects for gameplay.",
+            "Magnet visual only.",
+            "Firework rocket visual only.",
+            "Bear trap visual only; does not lock movement.",
+            "Bubble visual only; does not absorb hits.",
+            "Wings visual only; use wings for gameplay.",
+            "Crackling black hole energy visual only; does not create a black hole.",
+            "Land mine towed behind the goat, visual only; does not drop a mine.",
+            "Golden sparkles visual only; does not change damage.",
+            "Dizzy stars circling the goat's head, visual only; does not scramble steering."
+          ]
+        },
+        "removalMode": {
+          "type": "string",
+          "description": "immediate removes art at once; release lets its departure animation finish.",
+          "default": "immediate",
+          "enum": [
+            "immediate",
+            "release"
+          ],
+          "enumDescriptions": [
+            "Remove the visual immediately.",
+            "Let the visual finish its departure."
+          ]
+        }
+      },
+      "description": "Show built-in art on the goat, such as chilli flames. It only changes looks."
+    },
+    "effect-damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "amount"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "damage",
+          "description": "Add damage percent to the goat, or heal it."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Damage percent added to the goat, or removed from it when heal is enabled.",
+          "minimum": 1.0,
+          "maximum": 300.0
+        },
+        "heal": {
+          "type": "boolean",
+          "description": "Remove damage instead of adding it.",
+          "default": false
+        }
+      },
+      "description": "Add damage percent to the goat, or heal it."
+    },
+    "effect-knockback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "knockback",
+          "description": "Launch the goat away from the other goat in the trigger, or along its facing on timers and respawns."
+        },
+        "force": {
+          "type": "number",
+          "description": "Base knockback force applied along the base direction.",
+          "default": 160.0,
+          "minimum": 0.0,
+          "maximum": 400.0
+        },
+        "sidewaysAmount": {
+          "type": "number",
+          "description": "How much of the base force is applied sideways (-1 left, 1 right).",
+          "default": 0.2,
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "upwardAmount": {
+          "type": "number",
+          "description": "How much of the base force is applied upward (0 none, 1 equal to base force).",
+          "default": 1.0,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "sidewaysRandomness": {
+          "type": "number",
+          "description": "Random variation added to sidewaysAmount each hit.",
+          "default": 0.2,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "upwardRandomness": {
+          "type": "number",
+          "description": "Random variation added to upwardAmount each hit.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "useCasterDirection": {
+          "type": "boolean",
+          "description": "Push away from the goat that caused the effect. Set false to use direction.",
+          "default": true
+        },
+        "direction": {
+          "type": "array",
+          "description": "Custom push direction as x, y and z.",
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0
+          }
+        }
+      },
+      "description": "Launch the goat away from the other goat in the trigger, or along its facing on timers and respawns."
+    },
+    "effect-world-event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "event"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "world-event",
+          "description": "Start a built-in world event by name. The event is global; starting an active event restarts it."
+        },
+        "event": {
+          "type": "string",
+          "description": "Built-in world event to start. Starting an active event restarts its duration.",
+          "enum": [
+            "low-gravity",
+            "meteor-shower",
+            "stalactites",
+            "paintbrush",
+            "tornado",
+            "blizzard",
+            "jukebox",
+            "santas-sleigh"
+          ],
+          "enumDescriptions": [
+            "Low Gravity",
+            "Meteor Shower",
+            "Stalactites",
+            "Paintbrush",
+            "Tornado",
+            "Blizzard",
+            "Jukebox",
+            "Santa's Sleigh"
+          ]
+        }
+      },
+      "description": "Start a built-in world event by name. The event is global; starting an active event restarts it."
+    },
+    "effect-spawn-hazard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "hazard"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "spawn-hazard",
+          "description": "Spawn a named built-in hazard. It belongs to the goat that caused it: in a trigger, the other goat; on timers and at round start, the affected goat itself."
+        },
+        "hazard": {
+          "type": "string",
+          "description": "Built-in hazard name, such as land-mine.",
+          "enum": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ],
+          "enumDescriptions": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "description": "Where to place the hazard relative to the affected goat and the goat that caused it.",
+          "default": "at-target",
+          "enum": [
+            "at-target",
+            "at-caster",
+            "around-target",
+            "beneath-target"
+          ],
+          "enumDescriptions": [
+            "At the affected goat's position.",
+            "At the position of the goat that caused the effect.",
+            "At random positions around the affected goat.",
+            "On the ground beneath or near the affected goat."
+          ]
+        },
+        "spawnCount": {
+          "type": "integer",
+          "description": "Number of hazards spawned.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 16.0
+        },
+        "spawnRadius": {
+          "type": "number",
+          "description": "Placement radius in meters.",
+          "default": 3.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "yOffset": {
+          "type": "number",
+          "description": "Vertical spawn offset in meters.",
+          "default": 0.0,
+          "minimum": -10.0,
+          "maximum": 10.0
+        },
+        "groundProbeDistance": {
+          "type": "number",
+          "description": "How far to search downward in metres when origin is beneath-target. Ground anywhere under the goat's feet counts, including a ledge it is standing on the edge of.",
+          "default": 4.0,
+          "minimum": 0.1,
+          "maximum": 50.0
+        }
+      },
+      "description": "Spawn a named built-in hazard. It belongs to the goat that caused it: in a trigger, the other goat; on timers and at round start, the affected goat itself."
+    },
+    "effect-hazard-on-charge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "hazard"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "hazard-on-charge",
+          "description": "Arm a hazard drop for the goat's next grounded dash."
+        },
+        "hazard": {
+          "type": "string",
+          "description": "Built-in hazard name, such as land-mine.",
+          "enum": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ],
+          "enumDescriptions": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ]
+        },
+        "maximumArmedSeconds": {
+          "type": "number",
+          "description": "Maximum time the effect stays armed in seconds. 0 keeps it armed until the next grounded dash.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 600.0
+        },
+        "groundProbeDistance": {
+          "type": "number",
+          "description": "How far below the player, in meters, to search for ground to place the hazard on.",
+          "default": 4.0,
+          "minimum": 0.1,
+          "maximum": 50.0
+        }
+      },
+      "description": "Arm a hazard drop for the goat's next grounded dash."
+    },
+    "effect-hazard-on-impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "hazard"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "hazard-on-impact",
+          "description": "Arm a hazard spawn for a qualifying impact."
+        },
+        "hazard": {
+          "type": "string",
+          "description": "Built-in hazard name, such as land-mine.",
+          "enum": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ],
+          "enumDescriptions": [
+            "black-hole",
+            "boomerang",
+            "land-mine",
+            "jump-pad",
+            "sawblade",
+            "fan",
+            "portal",
+            "snowman"
+          ]
+        },
+        "minimumImpactSpeed": {
+          "type": "number",
+          "description": "Minimum hit force or speed needed to trigger the equipped effect.",
+          "default": 24.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "maximumArmedSeconds": {
+          "type": "number",
+          "description": "Maximum time the effect stays armed. 0 keeps it armed until a qualifying impact or player death.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 600.0
+        },
+        "spawnAtHitstopEnd": {
+          "type": "boolean",
+          "description": "Wait until the affected goat's hit pause ends before spawning the hazard. Otherwise spawn it on contact.",
+          "default": false
+        },
+        "positionOffset": {
+          "type": "array",
+          "description": "World-space x, y and z offset in meters.",
+          "default": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -100.0,
+            "maximum": 100.0
+          }
+        }
+      },
+      "description": "Arm a hazard spawn for a qualifying impact."
+    },
+    "effect-sticky-bomb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "sticky-bomb",
+          "description": "Equip a bomb that passes between goats and explodes when its fuse runs out."
+        },
+        "fuseSeconds": {
+          "type": "number",
+          "description": "Seconds until detonation on a fresh award or when another award restarts the equipped bomb's fuse.",
+          "default": 10.0,
+          "minimum": 0.1,
+          "maximum": 60.0
+        },
+        "knockbackForce": {
+          "type": "number",
+          "description": "Detonation knockback force.",
+          "default": 80.0,
+          "minimum": 0.0,
+          "maximum": 400.0
+        },
+        "explosionDamage": {
+          "type": "number",
+          "description": "Detonation damage percent.",
+          "default": 25.0,
+          "minimum": 0.0,
+          "maximum": 300.0
+        },
+        "upwardAmount": {
+          "type": "number",
+          "description": "How much the explosion pushes upward as well as outward.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 3.0
+        },
+        "visualTag": {
+          "type": "string",
+          "description": "Built-in art shown on the goat carrying the bomb.",
+          "default": "sticky-bomb-fuse",
+          "enum": [
+            "chilli",
+            "syringe-speed",
+            "death-save-balloon",
+            "sticky-bomb-fuse",
+            "tin-can",
+            "spike-ball",
+            "magnet",
+            "fireworks",
+            "bear-trap",
+            "bubble-shield",
+            "wings",
+            "black-hole",
+            "land-mine",
+            "golden-horns",
+            "dizzy-stars"
+          ],
+          "enumDescriptions": [
+            "Chilli flames.",
+            "Speed syringe visual.",
+            "Balloon visual only; does not prevent death.",
+            "Bomb fuse visual only; does not create a bomb.",
+            "Tin can visual.",
+            "Spike ball visual only; use spiked or collision effects for gameplay.",
+            "Magnet visual only.",
+            "Firework rocket visual only.",
+            "Bear trap visual only; does not lock movement.",
+            "Bubble visual only; does not absorb hits.",
+            "Wings visual only; use wings for gameplay.",
+            "Crackling black hole energy visual only; does not create a black hole.",
+            "Land mine towed behind the goat, visual only; does not drop a mine.",
+            "Golden sparkles visual only; does not change damage.",
+            "Dizzy stars circling the goat's head, visual only; does not scramble steering."
+          ]
+        },
+        "transferBonusSeconds": {
+          "type": "number",
+          "description": "Bonus seconds added to the fuse when the bomb passes between players, allowing for connection delay.",
+          "default": 0.15,
+          "minimum": 0.0,
+          "maximum": 10.0
+        }
+      },
+      "description": "Equip a bomb that passes between goats and explodes when its fuse runs out."
+    },
+    "effect-grappling-hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "grappling-hook",
+          "description": "Pull the closest enemy toward the goat."
+        },
+        "pullSpeed": {
+          "type": "number",
+          "description": "Pull speed in metres per second.",
+          "default": 22.0,
+          "minimum": 0.01,
+          "maximum": 100.0
+        },
+        "maxDurationSeconds": {
+          "type": "number",
+          "description": "Maximum pull duration in seconds, including time spent blocked by scenery.",
+          "default": 1.5,
+          "minimum": 0.01,
+          "maximum": 10.0
+        },
+        "arrivalGap": {
+          "type": "number",
+          "description": "Gap in metres between the two goats' bodies when the pull ends.",
+          "default": 1.0,
+          "minimum": 0.01,
+          "maximum": 10.0
+        },
+        "maxRange": {
+          "type": "number",
+          "description": "Furthest victim in metres from the picker. 0 means any distance. Teammates are never targeted.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        }
+      },
+      "description": "Pull the closest enemy toward the goat."
+    },
+    "effect-summon-goat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "summonPrefab"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "summon-goat",
+          "description": "Spawn a named built-in summoned goat on the goat's side."
+        },
+        "summonPrefab": {
+          "type": "string",
+          "description": "Built-in summoned goat name, such as robo-ram.",
+          "enum": [
+            "robo-ram"
+          ],
+          "enumDescriptions": [
+            "robo-ram"
+          ]
+        },
+        "startingDamage": {
+          "type": "number",
+          "description": "Starting damage percent on the summoned goat. 100 means 100%.",
+          "default": 0.0,
+          "minimum": 0.0,
+          "maximum": 300.0
+        },
+        "spawnRadius": {
+          "type": "number",
+          "description": "Maximum distance in metres from the affected goat to place the summoned goat.",
+          "default": 3.0,
+          "minimum": 0.5,
+          "maximum": 30.0
+        },
+        "minimumDistance": {
+          "type": "number",
+          "description": "Minimum placement distance in meters.",
+          "default": 1.5,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "placementAttempts": {
+          "type": "integer",
+          "description": "Maximum arena placement attempts.",
+          "default": 12,
+          "minimum": 1.0,
+          "maximum": 64.0
+        },
+        "surfaceOffset": {
+          "type": "number",
+          "description": "Height above the sampled surface in meters.",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 10.0
+        }
+      },
+      "description": "Spawn a named built-in summoned goat on the goat's side."
+    },
+    "effect-bear-trap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "bear-trap",
+          "description": "Lock movement until Charge presses or the timer release the goat."
+        },
+        "hintLabel": {
+          "type": "string",
+          "description": "Prompt shown above the stuck player.",
+          "default": "Trapped!",
+          "maxLength": 4096
+        },
+        "hitsToBreak": {
+          "type": "integer",
+          "description": "Charge presses required to break free.",
+          "default": 5,
+          "minimum": 1.0,
+          "maximum": 100.0
+        },
+        "maxDurationSeconds": {
+          "type": "number",
+          "description": "Maximum time the target remains stuck before escaping automatically (seconds).",
+          "default": 10.0,
+          "minimum": 0.0,
+          "maximum": 60.0
+        },
+        "trappedTurnSpeedMultiplier": {
+          "type": "number",
+          "description": "Turn speed multiplier while trapped. Lower values make aiming out of the trap slower.",
+          "default": 0.25,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "botMashIntervalSeconds": {
+          "type": "array",
+          "description": "Bot press intervals in seconds at maximum and minimum skill.",
+          "default": [
+            0.14,
+            0.32
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 10.0
+          }
+        }
+      },
+      "description": "Lock movement until Charge presses or the timer release the goat."
+    },
+    "effect-death-save": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "death-save",
+          "description": "Prevent one death and return the goat to the arena."
+        },
+        "visualTag": {
+          "type": "string",
+          "description": "Built-in art shown on the goat while its death save is ready.",
+          "default": "death-save-balloon",
+          "enum": [
+            "chilli",
+            "syringe-speed",
+            "death-save-balloon",
+            "sticky-bomb-fuse",
+            "tin-can",
+            "spike-ball",
+            "magnet",
+            "fireworks",
+            "bear-trap",
+            "bubble-shield",
+            "wings",
+            "black-hole",
+            "land-mine",
+            "golden-horns",
+            "dizzy-stars"
+          ],
+          "enumDescriptions": [
+            "Chilli flames.",
+            "Speed syringe visual.",
+            "Balloon visual only; does not prevent death.",
+            "Bomb fuse visual only; does not create a bomb.",
+            "Tin can visual.",
+            "Spike ball visual only; use spiked or collision effects for gameplay.",
+            "Magnet visual only.",
+            "Firework rocket visual only.",
+            "Bear trap visual only; does not lock movement.",
+            "Bubble visual only; does not absorb hits.",
+            "Wings visual only; use wings for gameplay.",
+            "Crackling black hole energy visual only; does not create a black hole.",
+            "Land mine towed behind the goat, visual only; does not drop a mine.",
+            "Golden sparkles visual only; does not change damage.",
+            "Dizzy stars circling the goat's head, visual only; does not scramble steering."
+          ]
+        },
+        "holdingLifetimeSeconds": {
+          "type": "number",
+          "description": "Seconds the unused death save remains equipped. Once elapsed, it expires the next time the player is grounded.",
+          "default": 20.0,
+          "minimum": 0.05,
+          "maximum": 600.0
+        },
+        "recoveryInvincibilitySeconds": {
+          "type": "number",
+          "description": "Seconds of invincibility after landing. The goat cannot be hit during the lift or drop.",
+          "default": 3.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "recoveryFloatSpeed": {
+          "type": "number",
+          "description": "Average lift speed in meters per second along the balloon's path: straight up from the knockout, then across to the spawn. Knockouts further away take longer to carry back.",
+          "default": 16.0,
+          "minimum": 0.1,
+          "maximum": 100.0
+        },
+        "recoveryMinFloatSeconds": {
+          "type": "number",
+          "description": "Shortest lift in seconds, so knockouts right beside the spawn still read as a rescue.",
+          "default": 1.2,
+          "minimum": 0.05,
+          "maximum": 10.0
+        },
+        "recoveryFloatArcHeight": {
+          "type": "number",
+          "description": "Extra vertical arc in meters while rising to the release point.",
+          "default": 1.5,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "recoveryReleaseY": {
+          "type": "number",
+          "description": "Height on the map's vertical Y axis where the balloon releases the goat above its return point.",
+          "default": 30.0,
+          "minimum": -10000.0,
+          "maximum": 10000.0
+        },
+        "recoveryFloatEase": {
+          "type": "string",
+          "description": "How the rescue flight speeds up or slows down.",
+          "default": "in-out-sine",
+          "enum": [
+            "linear",
+            "in-sine",
+            "out-sine",
+            "in-out-sine"
+          ],
+          "enumDescriptions": [
+            "Constant speed.",
+            "Accelerate smoothly.",
+            "Decelerate smoothly.",
+            "Accelerate and decelerate smoothly."
+          ]
+        }
+      },
+      "description": "Prevent one death and return the goat to the arena."
+    },
+    "effect-magnet-pull": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "magnet-pull",
+          "description": "Turn other goats toward the goat."
+        },
+        "attractionDelaySeconds": {
+          "type": "number",
+          "description": "Delay in seconds before players begin turning toward the picker.",
+          "default": 0.35,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "rotateTowardPickerSeconds": {
+          "type": "number",
+          "description": "Seconds to turn toward the picker in the player's gravity plane. Use 0 for an instant snap.",
+          "default": 0.55,
+          "minimum": 0.0,
+          "maximum": 5.0
+        },
+        "holdFacingSeconds": {
+          "type": "number",
+          "description": "How long players remain forced to face the picker after the turn completes.",
+          "default": 0.25,
+          "minimum": 0.0,
+          "maximum": 5.0
+        }
+      },
+      "description": "Turn other goats toward the goat."
+    },
+    "effect-movement-lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "movement-lock",
+          "description": "Lock movement until hits or the timer release the goat."
+        },
+        "maxDurationSeconds": {
+          "type": "number",
+          "description": "Maximum duration before the lock expires automatically.",
+          "default": 10.0,
+          "minimum": 0.5,
+          "maximum": 60.0
+        },
+        "hitsToBreak": {
+          "type": "integer",
+          "description": "Number of knockback hits required to break free. 0 means only the timer releases the goat.",
+          "default": 10,
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      },
+      "description": "Lock movement until hits or the timer release the goat."
+    },
+    "effect-delayed-knockback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "delayed-knockback",
+          "description": "Launch the goat after a delay."
+        },
+        "delaySeconds": {
+          "type": "number",
+          "description": "Seconds before the knockback fires.",
+          "default": 2.0,
+          "minimum": 0.0,
+          "maximum": 30.0
+        },
+        "force": {
+          "type": "number",
+          "description": "How hard the goat is launched.",
+          "default": 80.0,
+          "minimum": 0.0,
+          "maximum": 400.0
+        },
+        "useCasterDirection": {
+          "type": "boolean",
+          "description": "If true, launch away from the goat that caused the effect.",
+          "default": true
+        },
+        "upwardAmount": {
+          "type": "number",
+          "description": "How much the launch points upward. 0 is flat; 1 launches at about 45 degrees.",
+          "default": 0.3,
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "description": "Launch the goat after a delay."
+    },
+    "effect-snowball": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "snowball",
+          "description": "Roll as a giant snowball that shrinks as you roll, get hit and melt. While big, the goat takes less knockback and knocks away goats it rolls into. The effects inside last until the snow runs out."
+        },
+        "fullSize": {
+          "type": "number",
+          "description": "Size multiplier with a full snowball. It shrinks toward emptySize as the snow runs out.",
+          "default": 1.6,
+          "minimum": 1.0,
+          "maximum": 3.0
+        },
+        "emptySize": {
+          "type": "number",
+          "description": "Size multiplier just before the last snow runs out. The goat then returns to normal size.",
+          "default": 1.0,
+          "minimum": 0.5,
+          "maximum": 3.0
+        },
+        "rollDistance": {
+          "type": "number",
+          "description": "Meters of rolling along the ground that wear away a full snowball on their own.",
+          "default": 150.0,
+          "minimum": 1.0,
+          "maximum": 1000.0
+        },
+        "meltSeconds": {
+          "type": "number",
+          "description": "Seconds a full snowball takes to melt on its own, even when standing still.",
+          "default": 30.0,
+          "minimum": 1.0,
+          "maximum": 600.0
+        },
+        "damageToBreak": {
+          "type": "number",
+          "description": "Damage percent taken while rolling that knocks away a full snowball's snow on its own.",
+          "default": 60.0,
+          "minimum": 1.0,
+          "maximum": 500.0
+        },
+        "rollAcceleration": {
+          "type": "number",
+          "description": "Speed the snowball gains per second while you steer. Lower feels heavier.",
+          "default": 20.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "rollFriction": {
+          "type": "number",
+          "description": "Speed the snowball loses per second when you let go. Lower keeps it rolling longer.",
+          "default": 6.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "rollSpeed": {
+          "type": "number",
+          "description": "Top rolling speed compared with the goat's normal top speed.",
+          "default": 1.15,
+          "minimum": 0.25,
+          "maximum": 3.0
+        },
+        "downhillPull": {
+          "type": "number",
+          "description": "How strongly slopes pull the snowball downhill. 0 ignores slopes.",
+          "default": 0.6,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "fullKnockbackTaken": {
+          "type": "number",
+          "description": "Knockback taken with a full snowball. It returns toward normal (1) as the snowball shrinks.",
+          "default": 0.3,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "fullContactForce": {
+          "type": "number",
+          "description": "Force applied to goats you roll into with a full snowball.",
+          "default": 45.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "emptyContactForce": {
+          "type": "number",
+          "description": "Force applied to goats you roll into just before the snow runs out.",
+          "default": 20.0,
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "contactUpwardBias": {
+          "type": "number",
+          "description": "How much rolling into a goat pushes it upward as well as away. 0 is flat.",
+          "default": 0.15,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "contactSpeedKept": {
+          "type": "number",
+          "description": "Share of its speed the snowball keeps each time it rolls into a goat. It never bounces back; after a brief impact hitstop it keeps rolling through.",
+          "default": 0.85,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "effects": {
+          "type": "array",
+          "description": "Effects that last until the snow runs out, such as charge-lock or collision-damage.",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effect-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-turn-speed"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity"
+              },
+              {
+                "$ref": "#/$defs/effect-outgoing-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-incoming-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-taken"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback-immunity"
+              },
+              {
+                "$ref": "#/$defs/effect-gravity-disabled"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-rate"
+              },
+              {
+                "$ref": "#/$defs/effect-air-control"
+              },
+              {
+                "$ref": "#/$defs/effect-air-dash"
+              },
+              {
+                "$ref": "#/$defs/effect-scale"
+              },
+              {
+                "$ref": "#/$defs/effect-wings"
+              },
+              {
+                "$ref": "#/$defs/effect-groggy-controls"
+              },
+              {
+                "$ref": "#/$defs/effect-ground-hover"
+              },
+              {
+                "$ref": "#/$defs/effect-spiked"
+              },
+              {
+                "$ref": "#/$defs/effect-bubble-shield"
+              },
+              {
+                "$ref": "#/$defs/effect-forward-traction"
+              },
+              {
+                "$ref": "#/$defs/effect-periodic-self-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-collision-hitstop"
+              },
+              {
+                "$ref": "#/$defs/effect-charge-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-visual"
+              },
+              {
+                "$ref": "#/$defs/effect-damage"
+              },
+              {
+                "$ref": "#/$defs/effect-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-world-event"
+              },
+              {
+                "$ref": "#/$defs/effect-spawn-hazard"
+              },
+              {
+                "$ref": "#/$defs/effect-hazard-on-charge"
+              },
+              {
+                "$ref": "#/$defs/effect-hazard-on-impact"
+              },
+              {
+                "$ref": "#/$defs/effect-sticky-bomb"
+              },
+              {
+                "$ref": "#/$defs/effect-grappling-hook"
+              },
+              {
+                "$ref": "#/$defs/effect-summon-goat"
+              },
+              {
+                "$ref": "#/$defs/effect-bear-trap"
+              },
+              {
+                "$ref": "#/$defs/effect-death-save"
+              },
+              {
+                "$ref": "#/$defs/effect-magnet-pull"
+              },
+              {
+                "$ref": "#/$defs/effect-movement-lock"
+              },
+              {
+                "$ref": "#/$defs/effect-delayed-knockback"
+              },
+              {
+                "$ref": "#/$defs/effect-snowball"
+              }
+            ]
+          }
+        }
+      },
+      "description": "Roll as a giant snowball that shrinks as you roll, get hit and melt. While big, the goat takes less knockback and knocks away goats it rolls into. The effects inside last until the snow runs out."
+    }
+  }
+}

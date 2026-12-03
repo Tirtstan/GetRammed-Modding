@@ -1,0 +1,21 @@
+{
+  "$schema": "../../_reference/hat.schema.json",
+  "formatVersion": 1,
+  "type": "hat",
+  "displayName": "Tilted Crown",
+  "description": "An oversized crown tilted to one side to show offset, rotation and scale.",
+  "model": {
+    "file": "crown.glb",
+    "offset": [
+      0,
+      0.08,
+      0.02
+    ],
+    "rotation": [
+      0,
+      0,
+      -18
+    ],
+    "scale": 1.35
+  }
+}

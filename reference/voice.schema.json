@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "type",
+    "displayName"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint: ../../_reference/<type>.schema.json. Ignored by the game.",
+      "maxLength": 4096
+    },
+    "formatVersion": {
+      "type": "integer",
+      "description": "Pack format version. Use 1.",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "Content kind: hat, voice, game-mode or item. Must match the kind folder.",
+      "maxLength": 4096,
+      "const": "voice"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown to players. Rich-text tags are removed; capped at 64 characters. Must remain nonempty.",
+      "maxLength": 4096
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional explanation shown to players. Defaults to empty. Rich-text tags are removed; capped at 512 characters.",
+      "maxLength": 4096
+    },
+    "credits": {
+      "type": "string",
+      "description": "Optional credit for the people and sources behind the pack, such as \"Model by Sam (CC-BY 4.0)\". Shown next to the pack in game. Defaults to empty. Rich-text tags are removed; capped at 256 characters.",
+      "maxLength": 4096
+    },
+    "grunts": {
+      "type": "array",
+      "description": "Optional flat .ogg or .wav filenames for impacts and dashes. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 1 second. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    },
+    "wails": {
+      "type": "array",
+      "description": "Optional flat .ogg or .wav filenames for airborne launches. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    },
+    "falls": {
+      "type": "array",
+      "description": "Optional flat .ogg or .wav filenames for fast falls. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 5 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    },
+    "deaths": {
+      "type": "array",
+      "description": "Optional flat .ogg or .wav filenames for death. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    },
+    "volumeDb": {
+      "type": "number",
+      "description": "Optional volume change in dB for every clip, relative to the built-in goat, from -12 (much quieter) to 4 (a bit louder). Defaults to 0.",
+      "minimum": -12.0,
+      "maximum": 4.0
+    }
+  },
+  "title": "GET RAMMED voice pack",
+  "description": "Version-one voice pack. Folder name supplies local identity; optional preview.png is the in-game and Workshop image. Unknown fields are rejected."
+}

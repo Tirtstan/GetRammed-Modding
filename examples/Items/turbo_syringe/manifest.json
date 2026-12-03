@@ -1,0 +1,19 @@
+{
+  "$schema": "../../_reference/item.schema.json",
+  "formatVersion": 1,
+  "type": "item",
+  "displayName": "Turbo Syringe",
+  "description": "A longer speed and charge-rate boost.",
+  "extends": "syringe",
+  "durationSeconds": 12,
+  "effects": [
+    {
+      "type": "speed",
+      "multiplier": 1.5
+    },
+    {
+      "type": "charge-rate",
+      "multiplier": 1.5
+    }
+  ]
+}

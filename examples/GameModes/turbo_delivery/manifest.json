@@ -1,0 +1,18 @@
+{
+  "$schema": "../../_reference/game-mode.schema.json",
+  "formatVersion": 1,
+  "type": "game-mode",
+  "displayName": "Turbo Delivery",
+  "description": "Deathmatch that hands everyone the custom Turbo Syringe item every 20 seconds. Also copy the turbo_syringe example into Mods/Items.",
+  "extends": "deathmatch",
+  "rules": {
+    "trigger-effects": {
+      "every": [
+        {
+          "seconds": 20,
+          "item": "local:turbo_syringe"
+        }
+      ]
+    }
+  }
+}
