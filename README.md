@@ -1,6 +1,6 @@
 # Modding GET RAMMED
 
-Build custom hats, goat voices, game modes and items with plain files and JSON. No SDK or custom scripts required. The Demo is not supported.
+Build custom hats, goat voices, game modes and items for [GET RAMMED on Steam](https://store.steampowered.com/app/4612760/) with plain files and JSON. No SDK or custom scripts required. Modding needs the full game; the Demo is not supported.
 
 ## What you can mod
 
