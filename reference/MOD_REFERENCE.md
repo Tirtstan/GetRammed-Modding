@@ -1459,8 +1459,6 @@ Items and world events have stable lowercase-hyphen pack names. They stay the sa
 - player-effects target keys and trigger-effects every and onRoundStart targets share these rules: role-holder requires rotating-role, hill-holder requires hill-control, and bell-carrier requires oddbell. score-leaders and last-place include all tied individuals but select nobody when every eligible contestant has the same score.
 - Rules are keyed by type, so each type appears once. Inherited settings merge by field. Arrays replace the whole base array. Null removes an inherited rule. Endless respawns require at least one rule.
 - lives implies limited respawns, the lives unit and a zero score floor. It forbids score and negativeScores and allows only player-effects and trigger-effects rules. Set lives to null plus score and negativeScores to switch an inherited lives mode to endless respawns.
-- bell-battle permits only player-effects and trigger-effects alongside it, with score points, negativeScores false, endless respawns and an overtime tieBreak.
-- gift-giving permits only player-effects and trigger-effects alongside it, with score points, negativeScores false and endless respawns.
 - tieBreak is either sudden-death, which uses the game's usual sudden death, or an object with overtimeSeconds. Switching between these forms replaces the tie-break choice.
 - bell-battle startBellCount must not exceed maxLooseBells.
 - The folder name supplies the local identity; manifests have no id field. Names and rule keys are case-sensitive. Write choices exactly as listed, in lowercase with hyphens, including targets and visual tags. Unknown fields, duplicate keys and numbers in place of named choices are rejected.
