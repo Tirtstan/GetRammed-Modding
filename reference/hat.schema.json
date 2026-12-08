@@ -51,12 +51,12 @@
       "properties": {
         "file": {
           "type": "string",
-          "description": "Self-contained glTF 2.0 .glb file beside manifest.json, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 10,000 triangles, 64 primitives, eight materials, 30,000 elements per accessor, 250,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque or alpha-cutout materials only (transparent materials are rejected). Animations, cameras and lights in the file are ignored, and models with bones are rejected. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
+          "description": "Self-contained glTF 2.0 .glb file inside the pack folder, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 20,000 triangles, 64 primitives, eight unique materials, 65,535 elements per accessor, 500,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque, alpha-cutout (MASK) and transparent (BLEND) materials are supported. Animations, cameras and lights in the file are ignored, and skinned models render in their static pose. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
           "maxLength": 4096
         },
         "offset": {
           "type": "array",
-          "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -2 and 2.",
+          "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -5 and 5.",
           "default": [
             0.0,
             0.0,
@@ -66,8 +66,8 @@
           "maxItems": 3,
           "items": {
             "type": "number",
-            "minimum": -2.0,
-            "maximum": 2.0
+            "minimum": -5.0,
+            "maximum": 5.0
           }
         },
         "rotation": {

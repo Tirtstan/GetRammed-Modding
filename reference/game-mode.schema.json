@@ -229,7 +229,7 @@
           ]
         },
         "bell-battle": {
-          "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak.",
+          "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak.",
           "anyOf": [
             {
               "$ref": "#/$defs/bell-battle"
@@ -240,7 +240,7 @@
           ]
         },
         "gift-giving": {
-          "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false and endless respawns.",
+          "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false and endless respawns.",
           "anyOf": [
             {
               "$ref": "#/$defs/gift-giving"
@@ -251,7 +251,7 @@
           ]
         },
         "snow-fight": {
-          "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns and a round timer.",
+          "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns and a round timer.",
           "anyOf": [
             {
               "$ref": "#/$defs/snow-fight"
@@ -287,7 +287,7 @@
     }
   },
   "title": "GET RAMMED game-mode pack",
-  "description": "Version-one game-mode pack. Folder name supplies local identity; optional preview.png is the in-game and Workshop image. Unknown fields are rejected. Use extends with a built-in pack name to write only overrides. Without extends, round, tieBreak, rules, and either lives or score plus negativeScores are required. Rule settings omitted from a new rule use the defaults below. Nested array entries still require their documented fields. player-effects needs at least one target. Each target lists at least one effect that lasts while a goat matches the target. Effects that act once or end on their own cannot go here. Each effect type may appear only once per target. trigger-effects item accepts a built-in item name, local:<folder>, workshop:<file-id> or random. Custom items named this way are shared with everyone, including later joiners, and count toward the 32-item and 48 KiB limits. A published mode uploads local: items under their Workshop IDs, so publish those items first. trigger-effects needs at least one trigger. Each trigger needs at least one trigger effect or an item. Triggers fire only during play. player-effects target keys and trigger-effects every and onRoundStart targets share these rules: role-holder requires rotating-role, hill-holder requires hill-control, and bell-carrier requires oddbell. score-leaders and last-place include all tied individuals but select nobody when every eligible contestant has the same score. Rules are keyed by type, so each type appears once. Inherited settings merge by field. Arrays replace the whole base array. Null removes an inherited rule. Endless respawns require at least one rule. lives implies limited respawns, the lives unit and a zero score floor. It forbids score and negativeScores and allows only player-effects and trigger-effects rules. Set lives to null plus score and negativeScores to switch an inherited lives mode to endless respawns. tieBreak is either sudden-death, which uses the game's usual sudden death, or an object with overtimeSeconds. Switching between these forms replaces the tie-break choice. bell-battle startBellCount must not exceed maxLooseBells. The folder name supplies the local identity; manifests have no id field. Names and rule keys are case-sensitive. Write choices exactly as listed, in lowercase with hyphens, including targets and visual tags. Unknown fields, duplicate keys and numbers in place of named choices are rejected. Text allows at most 4096 source characters. Rich-text tags and control characters are stripped from player-visible text, which is trimmed and capped at its documented length. Game-mode and item manifests are limited to 16 KiB of UTF-8 JSON and nesting depth 16. A game mode can have at most ten rules. A session can tick at most eight custom modes, and their complete definitions must fit within 48 KiB together. Numbers must be finite. Session round-time and starting-lives settings may override pack values. Packs use the game's existing art, sounds and match item pool. Choose built-in items, hazards, summoned goats and world events by the names listed below. Item packs can add a model and pickupSound. Other players see and hear custom item files only through Workshop; unavailable files use presentation or nothing. Game-mode packs use built-in art and sounds. Custom scripts are unavailable. An item unavailable in the current build is reported in the log and not granted. Hill and bell modes need maps with hill routes and safe ground.",
+  "description": "Version-one game-mode pack. Folder name supplies local identity; optional preview.png is the in-game and Workshop image. Unknown fields are rejected. Use extends with a built-in pack name to write only overrides. Without extends, round, tieBreak, rules, and either lives or score plus negativeScores are required. Rule settings omitted from a new rule use the defaults below. Nested array entries still require their documented fields. player-effects needs at least one target. Each target lists at least one effect that lasts while a goat matches the target. Effects that act once or end on their own cannot go here. Each effect type may appear only once per target. trigger-effects item accepts a built-in item name, local:<folder>, workshop:<file-id> or random. Custom items named this way are shared with everyone, including later joiners, and count toward the 32-item and 48 KiB limits. A published mode uploads local: items under their Workshop IDs, so publish those items first. trigger-effects needs at least one trigger. Each trigger needs at least one trigger effect or an item. Triggers fire only during play. player-effects target keys and trigger-effects every and onRoundStart targets share these rules: role-holder requires rotating-role, hill-holder requires hill-control, and bell-carrier requires oddbell. score-leaders and last-place include all tied individuals but select nobody when every eligible contestant has the same score. Rules are keyed by type, so each type appears once. Inherited settings merge by field. Arrays replace the whole base array. Null removes an inherited rule. Endless respawns require at least one rule. lives implies limited respawns, the lives unit and a zero score floor. It forbids score and negativeScores and allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item). Set lives to null plus score and negativeScores to switch an inherited lives mode to endless respawns. tieBreak is either sudden-death, which uses the game's usual sudden death, or an object with overtimeSeconds. Switching between these forms replaces the tie-break choice. bell-battle startBellCount must not exceed maxLooseBells. The folder name supplies the local identity; manifests have no id field. Names and rule keys are case-sensitive. Write choices exactly as listed, in lowercase with hyphens, including targets and visual tags. Unknown fields, duplicate keys and numbers in place of named choices are rejected. Text allows at most 4096 source characters. Rich-text tags and control characters are stripped from player-visible text, which is trimmed and capped at its documented length. Game-mode and item manifests are limited to 16 KiB of UTF-8 JSON and nesting depth 16. A game mode can have at most ten rules. A session can tick at most eight custom modes, and their complete definitions must fit within 48 KiB together. Numbers must be finite. Session round-time and starting-lives settings may override pack values. Packs use the game's existing art, sounds and match item pool. Choose built-in items, hazards, summoned goats and world events by the names listed below. Item packs can add a model and pickupSound. Other players see and hear custom item files only through Workshop; unavailable files use presentation or nothing. Game-mode packs use built-in art and sounds. Custom scripts are unavailable. An item unavailable in the current build is reported in the log and not granted. Hill and bell modes need maps with hill routes and safe ground.",
   "allOf": [
     {
       "if": {
@@ -2468,7 +2468,7 @@
           "maximum": 20.0
         }
       },
-      "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak."
+      "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak."
     },
     "gift-giving": {
       "type": "object",
@@ -2497,7 +2497,7 @@
           "maximum": 99.0
         }
       },
-      "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false and endless respawns."
+      "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false and endless respawns."
     },
     "snow-fight": {
       "type": "object",
@@ -2582,7 +2582,7 @@
           "maximum": 30.0
         }
       },
-      "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns and a round timer."
+      "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns and a round timer."
     },
     "effect-speed": {
       "type": "object",
@@ -2602,7 +2602,7 @@
           "description": "Movement speed multiplier. 1 keeps normal speed.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply movement speed."
@@ -2625,7 +2625,7 @@
           "description": "Steering speed multiplier. 1 keeps normal turning.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply steering speed."
@@ -2648,7 +2648,7 @@
           "description": "Gravity force multiplier. 0 removes gravity force; 1 is normal.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply gravity force for a moon party or heavier goats."
@@ -2671,7 +2671,7 @@
           "description": "Outgoing damage multiplier. 1 keeps normal damage.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 5.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply damage dealt to other goats."
@@ -2694,7 +2694,7 @@
           "description": "Incoming damage multiplier. 0 prevents damage.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply damage received."
@@ -2717,7 +2717,7 @@
           "description": "Defensive force multiplier for knockback received. 0 resists all force.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply how far hits launch the goat."
@@ -2770,7 +2770,7 @@
           "description": "Charge rate multiplier. Larger values charge faster.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply charge rate."
@@ -2793,7 +2793,7 @@
           "description": "Steering control in the air. Larger values steer harder mid-air; 0 removes air steering.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         }
       },
       "description": "Multiply how hard the goat can steer in the air."
@@ -2836,8 +2836,8 @@
           "type": "number",
           "description": "Scale multiplier stacked onto the player's current size. Overlapping size effects multiply.",
           "default": 1.5,
-          "minimum": 0.25,
-          "maximum": 3.0
+          "minimum": 0.1,
+          "maximum": 5.0
         },
         "tweenSeconds": {
           "type": "number",

@@ -2,7 +2,7 @@
 
 Field names, choices, defaults and limits for making a pack.
 
-All packs use formatVersion 1, a required type and displayName, optional description and credits (empty by default), and an optional $schema. Workshop packs also show the Steam account that published them. Identity comes from the folder name, never an id field. Use 3-48 ASCII letters, digits, hyphens or underscores, without a leading underscore. Unknown fields and duplicate keys are rejected with line, column and JSON path. preview.png is optional locally and required for Workshop. It must be a regular PNG file of at most 1 MiB with 1-512 pixels per axis. The game scans at most 128 local and 128 subscribed Workshop packs per kind. Hat and voice manifests are limited to 32 KiB; Workshop items must stay under 32 MiB in total.
+All packs use formatVersion 1, a required type and displayName, optional description and credits (empty by default), and an optional $schema. Workshop packs also show the Steam account that published them. Identity comes from the folder name, never an id field. Use 3-48 ASCII letters, digits, spaces (converted to underscores in the pack ID), hyphens or underscores, without a leading underscore. JSON comments (// and /* */) are allowed; unknown fields and duplicate keys are rejected with line, column and JSON path. preview.png is optional locally (oversized or invalid previews fall back to the placeholder icon with a warning) and required for Workshop (regular PNG of at most 1 MiB and 1-1024 pixels per axis; larger valid PNGs are automatically downscaled on upload). The game scans at most 128 local and 128 subscribed Workshop packs per kind. Hat and voice manifests are limited to 32 KiB; Workshop items must stay under 32 MiB in total.
 
 ## hat
 
@@ -27,10 +27,10 @@ All packs use formatVersion 1, a required type and displayName, optional descrip
 | `displayName` | string | up to 4096 source characters; 64 after text cleanup | - | Name shown to players. Rich-text tags are removed; capped at 64 characters. Must remain nonempty. |
 | `description` | string, optional | up to 4096 source characters; 512 after text cleanup | - | Optional explanation shown to players. Defaults to empty. Rich-text tags are removed; capped at 512 characters. |
 | `credits` | string, optional | up to 4096 source characters; 256 after text cleanup | - | Optional credit for the people and sources behind the pack, such as "Model by Sam (CC-BY 4.0)". Shown next to the pack in game. Defaults to empty. Rich-text tags are removed; capped at 256 characters. |
-| `grunts` | array, optional | 0 to 16 entries | - | Optional flat .ogg or .wav filenames for impacts and dashes. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 1 second. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds. |
-| `wails` | array, optional | 0 to 16 entries | - | Optional flat .ogg or .wav filenames for airborne launches. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds. |
-| `falls` | array, optional | 0 to 16 entries | - | Optional flat .ogg or .wav filenames for fast falls. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 5 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds. |
-| `deaths` | array, optional | 0 to 16 entries | - | Optional flat .ogg or .wav filenames for death. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds. |
+| `grunts` | array, optional | 0 to 16 entries | - | Optional relative .ogg or .wav paths inside the pack folder for impacts and dashes. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 2 seconds. Total decoded pack limit: 240 seconds. |
+| `wails` | array, optional | 0 to 16 entries | - | Optional relative .ogg or .wav paths inside the pack folder for airborne launches. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Total decoded pack limit: 240 seconds. |
+| `falls` | array, optional | 0 to 16 entries | - | Optional relative .ogg or .wav paths inside the pack folder for fast falls. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 5 seconds. Total decoded pack limit: 240 seconds. |
+| `deaths` | array, optional | 0 to 16 entries | - | Optional relative .ogg or .wav paths inside the pack folder for death. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Total decoded pack limit: 240 seconds. |
 | `volumeDb` | number, optional | -12 to 4 | - | Optional volume change in dB for every clip, relative to the built-in goat, from -12 (much quieter) to 4 (a bit louder). Defaults to 0. |
 
 ## Shared model block
@@ -39,8 +39,8 @@ Hats require model; items may add it. The same file and placement rules apply to
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `file` | string | up to 4096 characters | - | Self-contained glTF 2.0 .glb file beside manifest.json, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 10,000 triangles, 64 primitives, eight materials, 30,000 elements per accessor, 250,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque or alpha-cutout materials only (transparent materials are rejected). Animations, cameras and lights in the file are ignored, and models with bones are rejected. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay. |
-| `offset` | array, optional | 3 to 3 entries; each -2 to 2 | [0.0,0.0,0.0] | Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -2 and 2. |
+| `file` | string | up to 4096 characters | - | Self-contained glTF 2.0 .glb file inside the pack folder, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 20,000 triangles, 64 primitives, eight unique materials, 65,535 elements per accessor, 500,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque, alpha-cutout (MASK) and transparent (BLEND) materials are supported. Animations, cameras and lights in the file are ignored, and skinned models render in their static pose. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay. |
+| `offset` | array, optional | 3 to 3 entries; each -5 to 5 | [0.0,0.0,0.0] | Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -5 and 5. |
 | `rotation` | array, optional | 3 to 3 entries; each -360 to 360 | [0.0,0.0,0.0] | Rotation as x, y and z in degrees relative to the attachment. Each axis is between -360 and 360. |
 | `scale` | number, optional | 0 to 25 | 1.0 | Positive size multiplier, at most 25. Worn bounds must also fit 25 metres per axis. |
 
@@ -62,7 +62,7 @@ Custom items can be mystery-box rewards or specific grants from modes. They neve
 | `weight` | number, optional | 0.1 to 10 | - | How often the mystery box picks this item compared with other items: 1 is normal, 2 is twice as often and 0.5 is half as often. Defaults to 1. |
 | `presentation` | string, optional | a built-in item name | - | Built-in item whose pickup sound and goat visual are used. Omit for neither; null removes inherited sound and visual. |
 | `model` | object, optional | - | - | Optional custom art worn on the goat while this item is active. Other players see it only through Workshop; while unavailable they see presentation art, or nothing if presentation is omitted. Null removes inherited custom art. |
-| `pickupSound` | string, optional | up to 4096 characters | - | Optional pickup .ogg or .wav file beside manifest.json, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-48,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file. |
+| `pickupSound` | string, optional | up to 4096 characters | - | Optional pickup .ogg or .wav relative path inside the pack folder, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-96,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file. |
 | `durationSeconds` | number, optional | 0.1 to 600 | - | Seconds the item lasts. Omit it and the item lasts until untilHit ends it, until its effects end on their own, or until you are knocked out. Null removes an inherited duration. |
 | `waitForGrounded` | boolean, optional | - | - | Wait until the goat lands before the item starts. Defaults to false. |
 | `untilHit` | boolean, optional | - | - | End the item at your next successful hit, such as a damage boost that lasts one ram. Effects that change your own movement or controls, such as speed, cannot be used with it. Defaults to false. |
@@ -249,7 +249,7 @@ Carry one bell to earn points over time. A hit that leaves the carrier badly dam
 
 ### bell-battle
 
-Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak.
+Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
@@ -276,7 +276,7 @@ Collect bells as points. Hits and knockouts make you drop some, and they fall ba
 
 ### gift-giving
 
-Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false and endless respawns.
+Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false and endless respawns.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
@@ -286,7 +286,7 @@ Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it yo
 
 ### snow-fight
 
-Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns and a round timer.
+Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns and a round timer.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
@@ -382,7 +382,7 @@ Multiply movement speed.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Movement speed multiplier. 1 keeps normal speed. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Movement speed multiplier. 1 keeps normal speed. |
 
 ### turn-speed
 
@@ -390,7 +390,7 @@ Multiply steering speed.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Steering speed multiplier. 1 keeps normal turning. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Steering speed multiplier. 1 keeps normal turning. |
 
 ### gravity
 
@@ -398,7 +398,7 @@ Multiply gravity force for a moon party or heavier goats.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Gravity force multiplier. 0 removes gravity force; 1 is normal. |
+| `multiplier` | number | 0 to 10 | 1.0 | Gravity force multiplier. 0 removes gravity force; 1 is normal. |
 
 ### outgoing-damage
 
@@ -406,7 +406,7 @@ Multiply damage dealt to other goats.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 5 | 1.0 | Outgoing damage multiplier. 1 keeps normal damage. |
+| `multiplier` | number | 0 to 10 | 1.0 | Outgoing damage multiplier. 1 keeps normal damage. |
 
 ### incoming-damage
 
@@ -414,7 +414,7 @@ Multiply damage received.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Incoming damage multiplier. 0 prevents damage. |
+| `multiplier` | number | 0 to 10 | 1.0 | Incoming damage multiplier. 0 prevents damage. |
 
 ### knockback-taken
 
@@ -422,7 +422,7 @@ Multiply how far hits launch the goat.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Defensive force multiplier for knockback received. 0 resists all force. |
+| `multiplier` | number | 0 to 10 | 1.0 | Defensive force multiplier for knockback received. 0 resists all force. |
 
 ### knockback-immunity
 
@@ -442,7 +442,7 @@ Multiply charge rate.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Charge rate multiplier. Larger values charge faster. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Charge rate multiplier. Larger values charge faster. |
 
 ### air-control
 
@@ -450,7 +450,7 @@ Multiply how hard the goat can steer in the air.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Steering control in the air. Larger values steer harder mid-air; 0 removes air steering. |
+| `multiplier` | number | 0 to 10 | 1.0 | Steering control in the air. Larger values steer harder mid-air; 0 removes air steering. |
 
 ### air-dash
 
@@ -466,7 +466,7 @@ Multiply size, stacking with items. Size changes slow smoothly to a stop and pla
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number, optional | 0.25 to 3 | 1.5 | Scale multiplier stacked onto the player's current size. Overlapping size effects multiply. |
+| `multiplier` | number, optional | 0.1 to 5 | 1.5 | Scale multiplier stacked onto the player's current size. Overlapping size effects multiply. |
 | `tweenSeconds` | number, optional | 0 to 2 | 0.2 | Time to ease into/out of the scaled size. |
 
 ### wings
@@ -813,7 +813,7 @@ Multiply movement speed.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Movement speed multiplier. 1 keeps normal speed. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Movement speed multiplier. 1 keeps normal speed. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -833,7 +833,7 @@ Multiply steering speed.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Steering speed multiplier. 1 keeps normal turning. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Steering speed multiplier. 1 keeps normal turning. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -853,7 +853,7 @@ Multiply gravity force for a moon party or heavier goats.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Gravity force multiplier. 0 removes gravity force; 1 is normal. |
+| `multiplier` | number | 0 to 10 | 1.0 | Gravity force multiplier. 0 removes gravity force; 1 is normal. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -873,7 +873,7 @@ Multiply damage dealt to other goats.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 5 | 1.0 | Outgoing damage multiplier. 1 keeps normal damage. |
+| `multiplier` | number | 0 to 10 | 1.0 | Outgoing damage multiplier. 1 keeps normal damage. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -893,7 +893,7 @@ Multiply damage received.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Incoming damage multiplier. 0 prevents damage. |
+| `multiplier` | number | 0 to 10 | 1.0 | Incoming damage multiplier. 0 prevents damage. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -913,7 +913,7 @@ Multiply how far hits launch the goat.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Defensive force multiplier for knockback received. 0 resists all force. |
+| `multiplier` | number | 0 to 10 | 1.0 | Defensive force multiplier for knockback received. 0 resists all force. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -945,7 +945,7 @@ Multiply charge rate.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0.1 to 3 | 1.0 | Charge rate multiplier. Larger values charge faster. |
+| `multiplier` | number | 0.1 to 10 | 1.0 | Charge rate multiplier. Larger values charge faster. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -965,7 +965,7 @@ Multiply how hard the goat can steer in the air.
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number | 0 to 3 | 1.0 | Steering control in the air. Larger values steer harder mid-air; 0 removes air steering. |
+| `multiplier` | number | 0 to 10 | 1.0 | Steering control in the air. Larger values steer harder mid-air; 0 removes air steering. |
 | `operation` | string, optional | - | "multiply" | How to change the stat. multiplier supplies the amount. |
 | `priority` | integer, optional | -10000 to 10000 | 0 | Priority when several effects replace the same stat. Higher values win; equal values use the last applied change. |
 
@@ -993,7 +993,7 @@ Multiply size, stacking with items. Size changes slow smoothly to a stop and pla
 
 | Field | Type | Range or length | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `multiplier` | number, optional | 0.25 to 3 | 1.5 | Scale multiplier stacked onto the player's current size. Overlapping size effects multiply. |
+| `multiplier` | number, optional | 0.1 to 5 | 1.5 | Scale multiplier stacked onto the player's current size. Overlapping size effects multiply. |
 | `tweenSeconds` | number, optional | 0 to 2 | 0.2 | Time to ease into/out of the scaled size. |
 | `ease` | string, optional | - | "out-sine" | How the size change speeds up or slows down. |
 
@@ -1458,7 +1458,7 @@ Items and world events have stable lowercase-hyphen pack names. They stay the sa
 - trigger-effects item accepts a built-in item name, local:<folder>, workshop:<file-id> or random. Custom items named this way are shared with everyone, including later joiners, and count toward the 32-item and 48 KiB limits. A published mode uploads local: items under their Workshop IDs, so publish those items first. trigger-effects needs at least one trigger. Each trigger needs at least one trigger effect or an item. Triggers fire only during play.
 - player-effects target keys and trigger-effects every and onRoundStart targets share these rules: role-holder requires rotating-role, hill-holder requires hill-control, and bell-carrier requires oddbell. score-leaders and last-place include all tied individuals but select nobody when every eligible contestant has the same score.
 - Rules are keyed by type, so each type appears once. Inherited settings merge by field. Arrays replace the whole base array. Null removes an inherited rule. Endless respawns require at least one rule.
-- lives implies limited respawns, the lives unit and a zero score floor. It forbids score and negativeScores and allows only player-effects and trigger-effects rules. Set lives to null plus score and negativeScores to switch an inherited lives mode to endless respawns.
+- lives implies limited respawns, the lives unit and a zero score floor. It forbids score and negativeScores and allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item). Set lives to null plus score and negativeScores to switch an inherited lives mode to endless respawns.
 - tieBreak is either sudden-death, which uses the game's usual sudden death, or an object with overtimeSeconds. Switching between these forms replaces the tie-break choice.
 - bell-battle startBellCount must not exceed maxLooseBells.
 - The folder name supplies the local identity; manifests have no id field. Names and rule keys are case-sensitive. Write choices exactly as listed, in lowercase with hyphens, including targets and visual tags. Unknown fields, duplicate keys and numbers in place of named choices are rejected.

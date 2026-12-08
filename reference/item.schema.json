@@ -199,12 +199,12 @@
           "properties": {
             "file": {
               "type": "string",
-              "description": "Self-contained glTF 2.0 .glb file beside manifest.json, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 10,000 triangles, 64 primitives, eight materials, 30,000 elements per accessor, 250,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque or alpha-cutout materials only (transparent materials are rejected). Animations, cameras and lights in the file are ignored, and models with bones are rejected. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
+              "description": "Self-contained glTF 2.0 .glb file inside the pack folder, with one embedded binary buffer (no external or data URIs). Maximum 8 MiB, 20,000 triangles, 64 primitives, eight unique materials, 65,535 elements per accessor, 500,000 total accessor elements and node depth 32; no sparse accessors or Draco, meshopt or KTX/Basis compression. Opaque, alpha-cutout (MASK) and transparent (BLEND) materials are supported. Animations, cameras and lights in the file are ignored, and skinned models render in their static pose. Embed PNG or JPEG textures only, at most 2048 pixels per axis and 8,388,608 image pixels in total. Worn bounds must fit 25 metres per axis. Models are visual only and add no collision or gameplay.",
               "maxLength": 4096
             },
             "offset": {
               "type": "array",
-              "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -2 and 2.",
+              "description": "Position as x, y and z in metres from the hat or item attachment on the goat. Each axis is between -5 and 5.",
               "default": [
                 0.0,
                 0.0,
@@ -214,8 +214,8 @@
               "maxItems": 3,
               "items": {
                 "type": "number",
-                "minimum": -2.0,
-                "maximum": 2.0
+                "minimum": -5.0,
+                "maximum": 5.0
               }
             },
             "rotation": {
@@ -250,11 +250,11 @@
       ]
     },
     "pickupSound": {
-      "description": "Optional pickup .ogg or .wav file beside manifest.json, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-48,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
+      "description": "Optional pickup .ogg or .wav relative path inside the pack folder, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-96,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
       "anyOf": [
         {
           "type": "string",
-          "description": "Optional pickup .ogg or .wav file beside manifest.json, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-48,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
+          "description": "Optional pickup .ogg or .wav relative path inside the pack folder, replacing the presentation pickup sound. Mono or stereo (mixed to mono), 8,000-96,000 Hz, at most 2 MiB and 3 seconds. Volume is evened out to match the built-in pickup sounds. Other players hear it only through Workshop; otherwise they hear presentation, or nothing. Null removes an inherited file.",
           "maxLength": 4096
         },
         {
@@ -2485,7 +2485,7 @@
           "maximum": 20.0
         }
       },
-      "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak."
+      "description": "Collect bells as points. Hits and knockouts make you drop some, and they fall back from the sky onto item spawn spots. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns, a round timer and an overtime tieBreak."
     },
     "gift-giving": {
       "type": "object",
@@ -2514,7 +2514,7 @@
           "maximum": 99.0
         }
       },
-      "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false and endless respawns."
+      "description": "Everyone starts with gifts and the fewest gifts wins. Hitting a goat hands it your gifts, and getting knocked out lands you extra ones. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false and endless respawns."
     },
     "snow-fight": {
       "type": "object",
@@ -2599,7 +2599,7 @@
           "maximum": 30.0
         }
       },
-      "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only player-effects and trigger-effects alongside it. Requires score points, negativeScores false, endless respawns and a round timer."
+      "description": "Drop snowmen from the sky across item spawn spots and earn points for destroying them. Snowmen placed by the Snowman item do not score, and melted snowmen are replaced without scoring. Allows only non-scoring rules (player-effects, trigger-effects, rotating-role, charged-hit-grants-item) alongside it. Requires score points, negativeScores false, endless respawns and a round timer."
     },
     "effect-speed": {
       "type": "object",
@@ -2619,7 +2619,7 @@
           "description": "Movement speed multiplier. 1 keeps normal speed.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2672,7 +2672,7 @@
           "description": "Steering speed multiplier. 1 keeps normal turning.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2725,7 +2725,7 @@
           "description": "Gravity force multiplier. 0 removes gravity force; 1 is normal.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2778,7 +2778,7 @@
           "description": "Outgoing damage multiplier. 1 keeps normal damage.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 5.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2831,7 +2831,7 @@
           "description": "Incoming damage multiplier. 0 prevents damage.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2884,7 +2884,7 @@
           "description": "Defensive force multiplier for knockback received. 0 resists all force.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -2967,7 +2967,7 @@
           "description": "Charge rate multiplier. Larger values charge faster.",
           "default": 1.0,
           "minimum": 0.1,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -3020,7 +3020,7 @@
           "description": "Steering control in the air. Larger values steer harder mid-air; 0 removes air steering.",
           "default": 1.0,
           "minimum": 0.0,
-          "maximum": 3.0
+          "maximum": 10.0
         },
         "operation": {
           "type": "string",
@@ -3093,8 +3093,8 @@
           "type": "number",
           "description": "Scale multiplier stacked onto the player's current size. Overlapping size effects multiply.",
           "default": 1.5,
-          "minimum": 0.25,
-          "maximum": 3.0
+          "minimum": 0.1,
+          "maximum": 5.0
         },
         "tweenSeconds": {
           "type": "number",

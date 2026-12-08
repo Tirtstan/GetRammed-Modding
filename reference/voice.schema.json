@@ -43,7 +43,7 @@
     },
     "grunts": {
       "type": "array",
-      "description": "Optional flat .ogg or .wav filenames for impacts and dashes. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 1 second. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "description": "Optional relative .ogg or .wav paths inside the pack folder for impacts and dashes. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 2 seconds. Total decoded pack limit: 240 seconds.",
       "minItems": 0,
       "maxItems": 16,
       "items": {
@@ -53,7 +53,7 @@
     },
     "wails": {
       "type": "array",
-      "description": "Optional flat .ogg or .wav filenames for airborne launches. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "description": "Optional relative .ogg or .wav paths inside the pack folder for airborne launches. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Total decoded pack limit: 240 seconds.",
       "minItems": 0,
       "maxItems": 16,
       "items": {
@@ -63,7 +63,7 @@
     },
     "falls": {
       "type": "array",
-      "description": "Optional flat .ogg or .wav filenames for fast falls. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 5 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "description": "Optional relative .ogg or .wav paths inside the pack folder for fast falls. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 5 seconds. Total decoded pack limit: 240 seconds.",
       "minItems": 0,
       "maxItems": 16,
       "items": {
@@ -73,7 +73,7 @@
     },
     "deaths": {
       "type": "array",
-      "description": "Optional flat .ogg or .wav filenames for death. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-48 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Missing or broken clips are skipped. Total decoded pack limit: 224 seconds.",
+      "description": "Optional relative .ogg or .wav paths inside the pack folder for death. Empty uses built-in sounds. Each clip: mono or stereo (mixed to mono), 8-96 kHz, volume evened out to match the built-in goat, at most 2 MiB and 4 seconds. Total decoded pack limit: 240 seconds.",
       "minItems": 0,
       "maxItems": 16,
       "items": {
