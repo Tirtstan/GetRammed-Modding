@@ -995,6 +995,7 @@ Multiply size, stacking with items. Size changes slow smoothly to a stop and pla
 | --- | --- | --- | --- | --- |
 | `multiplier` | number, optional | 0.1 to 5 | 1.5 | Scale multiplier stacked onto the player's current size. Overlapping size effects multiply. |
 | `tweenSeconds` | number, optional | 0 to 2 | 0.2 | Time to ease into/out of the scaled size. |
+| `steps` | integer, optional | 1 to 8 | 1 | How many quick pops the size change is split into when it starts. 1 is one smooth change. Wearing off is always smooth. |
 | `ease` | string, optional | - | "out-sine" | How the size change speeds up or slows down. |
 
 **ease choices**

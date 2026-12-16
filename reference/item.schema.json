@@ -3103,6 +3103,13 @@
           "minimum": 0.0,
           "maximum": 2.0
         },
+        "steps": {
+          "type": "integer",
+          "description": "How many quick pops the size change is split into when it starts. 1 is one smooth change. Wearing off is always smooth.",
+          "default": 1,
+          "minimum": 1.0,
+          "maximum": 8.0
+        },
         "ease": {
           "type": "string",
           "description": "How the size change speeds up or slows down.",
