@@ -9,6 +9,24 @@ Build custom hats, goat voices, game modes and items for [GET RAMMED on Steam](h
 - **Game modes** ([guide](guides/game-modes.md), [examples](examples/GameModes/)): remix existing rules, effects and triggers.
 - **Items** ([guide](guides/items.md), [example](examples/Items/turbo_syringe/)): mystery-box items built from existing effects, with optional custom art and pickup sound.
 
+For example, a complete low-gravity Deathmatch mode ([`examples/GameModes/low_gravity/manifest.json`](examples/GameModes/low_gravity/manifest.json)) is just:
+
+```json
+{
+  "$schema": "../../_reference/game-mode.schema.json",
+  "formatVersion": 1,
+  "type": "game-mode",
+  "displayName": "Low Gravity Deathmatch",
+  "description": "Deathmatch with floaty moon gravity for everyone.",
+  "extends": "deathmatch",
+  "rules": {
+    "player-effects": {
+      "everyone": [{ "type": "gravity", "multiplier": 0.4 }]
+    }
+  }
+}
+```
+
 ## Find your Mods folder
 
 Open **Main Menu > Workshop > Create** (also in the **Pause** menu) and click **Mods Folder**.
